@@ -22,7 +22,8 @@ const defaultPortfolio = {
     ],
     heroCaption: "Assistant Professor · Bahir Dar University",
     heroCaptionDetail: "Researching dependable wireless systems",
-    credentialInstitution: "Bahir Dar University · IISc",
+    credentialInstitution:
+      "Bahir Dar University, Bahir Dar, Ethiopia · Indian Institute of Science (IISc), Bangalore, India",
     credentialDiscipline: "Computer Engineering",
     credentialResearchDomain: "Wireless & Intelligent Systems",
     profileLinks: [
