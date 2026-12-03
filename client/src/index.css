@@ -21,13 +21,14 @@ button { font: inherit; }
 .section-muted { background: #f5f7fb; }
 .site-header { height: 78px; width: min(1240px, calc(100% - 48px)); margin: auto; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf0f5; }
 .brand, .footer-brand { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 750; letter-spacing: -.02em; }
-.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; color: white; background: #163c70; border-radius: 10px; font-size: 12px; letter-spacing: .03em; }
+.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; overflow: hidden; color: white; background: #163c70; border-radius: 10px; font-size: 12px; letter-spacing: .03em; }
+.brand-mark img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
 .nav-links { display: flex; align-items: center; gap: 31px; color: #536176; font-size: 13px; font-weight: 600; }
 .nav-links a:hover, .text-link:hover { color: #1d5fa8; }
 .nav-links a.active:not(.nav-contact) { color: #163c70; }
 .nav-contact { display: inline-flex; align-items: center; gap: 7px; padding: 11px 15px; color: #fff !important; background: #163c70; border-radius: 8px; }
 .menu-toggle { display: none; border: 0; background: transparent; color: #172438; }
-.hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 58px; padding-block: 88px 96px; }
+.hero { padding-block: 88px 96px; }
 .availability { display: flex; align-items: center; gap: 9px; color: #52647b; font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
 .availability span { width: 7px; height: 7px; border-radius: 50%; background: #2caa7b; box-shadow: 0 0 0 4px #e3f5ed; }
 .hero h1 { margin: 25px 0 20px; font-size: clamp(42px, 5.2vw, 65px); line-height: 1.08; letter-spacing: -.055em; font-weight: 780; }
@@ -41,13 +42,6 @@ button { font: inherit; }
 .button-secondary { color: #243b59; border: 1px solid #dce3ed; background: #fff; }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; color: #6d7a8c; font-size: 12px; }
 .hero-meta span { display: flex; align-items: center; gap: 7px; }
-.hero-visual { height: 440px; position: relative; overflow: hidden; border-radius: 24px; background: #dce5ef; box-shadow: 0 25px 65px #163c7025; }
-.hero-visual::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, #102b4de8); pointer-events: none; }
-.hero-portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
-.portrait-caption { position: absolute; z-index: 1; right: 26px; bottom: 25px; left: 26px; color: #fff; }
-.portrait-caption span, .portrait-caption strong { display: block; }
-.portrait-caption span { color: #c9d9e8; font-size: 11px; font-weight: 650; }
-.portrait-caption strong { margin-top: 6px; font-size: 17px; letter-spacing: -.02em; }
 .credentials-strip { border-block: 1px solid #edf0f5; background: #fbfcfe; }
 .credentials-inner { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 25px; gap: 24px; }
 .credentials-inner > div { display: flex; flex-direction: column; gap: 7px; padding-left: 22px; border-left: 2px solid #dbe5f0; }
@@ -147,8 +141,7 @@ button { font: inherit; }
 .admin-loading { padding: 24px; color: #526176; }
 
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 64px; }
-  .hero-visual { max-width: 600px; width: 100%; margin-inline: auto; }
+  .hero { padding-block: 64px; }
   .about-section, .publications-layout { grid-template-columns: 1fr; gap: 30px; }
   .career-grid, .career-grid-secondary { grid-template-columns: 1fr 1fr; }
   .contact-card { grid-template-columns: 1fr; gap: 30px; padding: 38px; }
@@ -165,9 +158,6 @@ button { font: inherit; }
   .hero { padding-block: 54px 65px; }
   .hero h1 { font-size: 42px; }
   .hero-intro { font-size: 14px; }
-  .hero-visual { height: 350px; border-radius: 17px; }
-  .portrait-caption { right: 20px; bottom: 19px; left: 20px; }
-  .portrait-caption strong { font-size: 15px; }
   .credentials-inner { grid-template-columns: 1fr; gap: 18px; }
   .credentials-inner > div { padding-left: 14px; }
   .career-grid, .career-grid-secondary { grid-template-columns: 1fr; }
