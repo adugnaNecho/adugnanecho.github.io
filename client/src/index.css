@@ -40,7 +40,6 @@ button { font: inherit; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { color: #fff; background: #163c70; }
 .button-primary:hover { background: #22538d; }
-.button-secondary { color: #243b59; border: 1px solid #dce3ed; background: #fff; }
 .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 34px; color: #6d7a8c; font-size: 12px; }
 .hero-meta span { display: flex; align-items: center; gap: 7px; }
 .credentials-strip { border-block: 1px solid #edf0f5; background: #fbfcfe; }

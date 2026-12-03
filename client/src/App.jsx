@@ -157,9 +157,6 @@ function App() {
               <a className="button button-primary" href="#research">
                 Explore my research <ArrowUpRight size={17} />
               </a>
-              <a className="button button-secondary" href="#contact">
-                Contact me <Mail size={17} />
-              </a>
             </div>
             <div className="hero-meta">
               <span><MapPin size={15} /> {portfolio.profile.location}</span>
