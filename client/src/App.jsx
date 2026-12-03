@@ -97,7 +97,6 @@ function App() {
     ["Research", "research"],
     ["Projects", "projects"],
     ["Publications", "publications"],
-    ["Contact", "contact"],
   ];
 
   return (
