@@ -289,7 +289,7 @@ function App() {
           <div className="section-wrap">
             <SectionHeading
               eyebrow="RESEARCH INTERESTS"
-              title="Areas I explore"
+              title="Research domain I am working on"
               description="Research themes focused on dependable, adaptive, and intelligent engineered systems."
             />
             <div className="research-grid">
