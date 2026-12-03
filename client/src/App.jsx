@@ -314,14 +314,17 @@ function App() {
           <SectionHeading
             eyebrow="PROJECTS & INITIATIVES"
             title="From research concepts to systems"
-            description="Selected research directions and initiatives. Project details can be expanded as outcomes and artifacts are published."
+            description="Selected research, consulting, software, and capacity-building projects."
           />
           <div className="project-list">
             {portfolio.projects.map((project, index) => (
               <article className="project-row" key={project._key ?? project.name}>
-                <div className="project-number">0{index + 1}</div>
+                <div className="project-number">{String(index + 1).padStart(2, "0")}</div>
                 <div className="project-main">
-                  <span className="project-status">{project.status}</span>
+                  <div className="project-meta">
+                    <span className="project-status">{project.status}</span>
+                    {project.period && <span className="project-period">{project.period}</span>}
+                  </div>
                   <h3>{project.name}</h3>
                   <h4>{project.subtitle}</h4>
                   <p>{project.description}</p>

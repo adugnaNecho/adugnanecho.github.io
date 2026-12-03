@@ -103,7 +103,9 @@ button { font: inherit; }
 .project-list { margin-top: 37px; border-top: 1px solid #e8edf3; }
 .project-row { display: grid; grid-template-columns: 60px 1fr 42px; gap: 22px; align-items: start; padding: 30px 0; border-bottom: 1px solid #e8edf3; }
 .project-number { padding-top: 5px; color: #a0adbd; font-size: 12px; font-weight: 750; }
+.project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .project-status { color: #2d6ba8; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.project-period { color: #718198; font-size: 11px; }
 .project-main h3 { margin: 8px 0 4px; color: #21354d; font-size: 21px; letter-spacing: -.03em; }
 .project-main h4 { margin: 0; color: #536a85; font-size: 12px; font-weight: 650; }
 .project-main p { max-width: 760px; margin: 12px 0 0; color: #6c798a; font-size: 13px; line-height: 1.8; }

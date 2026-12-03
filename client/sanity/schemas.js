@@ -93,6 +93,7 @@ const projectItem = defineType({
     defineField({ name: "name", title: "Name", type: "string", validation: (rule) => rule.required() }),
     defineField({ name: "subtitle", title: "Subtitle", type: "string" }),
     defineField({ name: "description", title: "Description", type: "text", rows: 4 }),
+    defineField({ name: "period", title: "Period", type: "string" }),
     defineField({ name: "status", title: "Status", type: "string" }),
   ],
   preview: { select: { title: "name", subtitle: "status" } },

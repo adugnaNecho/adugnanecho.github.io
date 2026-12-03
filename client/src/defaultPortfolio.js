@@ -170,6 +170,62 @@ const defaultPortfolio = {
   ],
   projects: [
     {
+      name: "Smart Classroom Development Consultancy",
+      subtitle: "Bahir Dar City Education Office · Tana Haik and Facilo Schools",
+      description:
+        "Consulting with the Bahir Dar City Education Office, Tana Haik, and Facilo Schools to support smart classroom development.",
+      period: "Ongoing · dates not specified in CV",
+      status: "Consultancy",
+    },
+    {
+      name: "Bahir Dar City Smart City Initiative Proposal",
+      subtitle: "MSc and PhD program components",
+      description:
+        "Developed a proposal to support the Bahir Dar City Smart City initiative, including MSc and PhD program components. The proposal is pending due to lack of funding.",
+      period: "Date not specified in CV",
+      status: "Proposal · pending funding",
+    },
+    {
+      name: "Teff Yield Prediction Using Machine Learning",
+      subtitle: "Bahir Dar University-funded research",
+      description:
+        "Applied machine learning to teff yield prediction in the major producing districts of Adet, Mertulemariam, Mota, Bichena, Yetnora, and Gozamen.",
+      period: "August 2019–2022",
+      status: "Research project",
+    },
+    {
+      name: "Online Learning Training for Amhara Region Teachers",
+      subtitle: "Amhara Education Bureau · Internet Society-funded",
+      description:
+        "Delivered online-learning training for high-school teachers and ICT technicians in the Amhara region in collaboration with the Amhara Education Bureau and with Internet Society funding.",
+      period: "March 1–10, 2021",
+      status: "Training project",
+    },
+    {
+      name: "Human Resource Management System for Amhara Industrial Park Corporation",
+      subtitle: "Bahir Dar, Ethiopia · Bahir Dar University-funded",
+      description:
+        "Developed and implemented a human resource management system for Amhara Industrial Park Corporation.",
+      period: "February–June 2019",
+      status: "Software project",
+    },
+    {
+      name: "Enterprise Resource Planning System for Tana Mobile PLC",
+      subtitle: "Tana Mobile PLC",
+      description:
+        "Developed and implemented an enterprise resource planning system for Tana Mobile PLC.",
+      period: "February–June 2019",
+      status: "Software project",
+    },
+    {
+      name: "Mango Disease Detection and Automatic Medication",
+      subtitle: "Bahir Dar University-funded project",
+      description:
+        "Developed a project on mango disease detection and automatic medication.",
+      period: "2018–2019",
+      status: "Research project",
+    },
+    {
       name: "DACSIV-TSCH",
       subtitle: "Dynamic Adaptive Channel Selection",
       description:
