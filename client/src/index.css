@@ -137,6 +137,11 @@ button { font: inherit; }
 .footer-brand { color: #263b55; font-size: 12px; }
 .footer-brand .brand-mark { width: 29px; height: 29px; border-radius: 8px; font-size: 10px; }
 .back-top { color: #52647b; font-weight: 700; }
+.content-load-warning { margin: 0; padding: 10px 24px; color: #684d00; background: #fff4ce; text-align: center; font-size: 13px; }
+.admin-setup { width: min(680px, calc(100% - 40px)); margin: 12vh auto; padding: 32px; border: 1px solid #e6ebf2; border-radius: 14px; color: #526176; background: #fff; line-height: 1.7; }
+.admin-setup h1 { margin-top: 0; color: #172438; font-size: 26px; }
+.admin-setup a { color: #245d99; font-weight: 700; }
+.admin-loading { padding: 24px; color: #526176; }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 64px; }
