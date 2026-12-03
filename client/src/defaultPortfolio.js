@@ -170,6 +170,27 @@ const defaultPortfolio = {
   ],
   projects: [
     {
+      name: "DACSIV-TSCH",
+      subtitle: "Dynamic Adaptive Channel Selection",
+      description:
+        "A learning-based channel adaptation approach using dynamic Thompson sampling to learn channel conditions and support dependable TSCH communication.",
+      status: "Research",
+    },
+    {
+      name: "MiRA-TSCH",
+      subtitle: "Multi-Radio Aware TSCH",
+      description:
+        "A multi-radio gateway and scheduling research direction focused on improving reliability and performance in industrial wireless networks.",
+      status: "Research",
+    },
+    {
+      name: "IoT & Intelligent Technology Center",
+      subtitle: "Research, prototyping, and capacity building",
+      description:
+        "Supporting IoT system development, intelligent technology experimentation, engineering training, and collaborative innovation.",
+      status: "Institutional",
+    },
+    {
       name: "Smart Classroom Development Consultancy",
       subtitle: "Bahir Dar City Education Office · Tana Haik and Facilo Schools",
       description:
@@ -224,27 +245,6 @@ const defaultPortfolio = {
         "Developed a project on mango disease detection and automatic medication.",
       period: "2018–2019",
       status: "Research project",
-    },
-    {
-      name: "DACSIV-TSCH",
-      subtitle: "Dynamic Adaptive Channel Selection",
-      description:
-        "A learning-based channel adaptation approach using dynamic Thompson sampling to learn channel conditions and support dependable TSCH communication.",
-      status: "Research",
-    },
-    {
-      name: "MiRA-TSCH",
-      subtitle: "Multi-Radio Aware TSCH",
-      description:
-        "A multi-radio gateway and scheduling research direction focused on improving reliability and performance in industrial wireless networks.",
-      status: "Research",
-    },
-    {
-      name: "IoT & Intelligent Technology Center",
-      subtitle: "Research, prototyping, and capacity building",
-      description:
-        "Supporting IoT system development, intelligent technology experimentation, engineering training, and collaborative innovation.",
-      status: "Institutional",
     },
   ],
   publications: [
