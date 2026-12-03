@@ -104,9 +104,7 @@ function App() {
     <div className="site-shell">
       <header className="site-header">
         <a href="#home" className="brand" aria-label="Home">
-          <span className="brand-mark">
-            <img src={portfolio.profile.portraitUrl} alt="" />
-          </span>
+          <span className="brand-mark">AN</span>
           <span className="brand-name">{portfolio.profile.name}</span>
         </a>
         <nav
