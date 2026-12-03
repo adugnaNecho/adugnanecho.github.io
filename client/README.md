@@ -1,16 +1,55 @@
-# React + Vite
+# Adugna Necho Mulatu — Academic Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal academic website for research, publications, professional experience, fellowships, training, and courses taught.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requirements: Node.js and npm.
 
-## React Compiler
+```powershell
+cd client
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Vite prints the local development URL in the terminal.
 
-## Expanding the ESLint configuration
+## Validate and build
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Run these commands from `client/`:
+
+```powershell
+npm run lint
+npm run build
+npm run preview
+```
+
+The production build is written to `client/dist/`.
+
+## Deploy on Vercel
+
+The project is connected to the private [GitHub repository](https://github.com/adugnaNecho/personal-website) and deploys from the `master` branch.
+
+Vercel project settings:
+
+- Root directory: `client`
+- Framework preset: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
+
+Live deployment: [personal-website-rho-eight-14.vercel.app](https://personal-website-rho-eight-14.vercel.app)
+
+The custom domain `www.aduce.com` is attached to the Vercel project, but requires DNS configuration before it will resolve. The current Vercel record is:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| CNAME | `www` | `c2d98007d6bf7c22.vercel-dns-017.com.` |
+
+Replace existing `A`/`AAAA` records for `www` with this CNAME at the DNS provider. Leave apex and mail records unchanged. Check Vercel's domain settings for the latest DNS requirements.
+
+## Content and assets
+
+- `src/App.jsx` contains the profile, education, work history, courses, fellowships, training, and selected publications.
+- `src/index.css` contains the site styling and responsive layouts.
+- `public/adu-pic.jpg` is the profile portrait.
+- The full CV PDF is intentionally not included in the repository or public site.
