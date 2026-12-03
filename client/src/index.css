@@ -24,6 +24,7 @@ button { font: inherit; }
 .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; color: white; background: #163c70; border-radius: 10px; font-size: 12px; letter-spacing: .03em; }
 .nav-links { display: flex; align-items: center; gap: 31px; color: #536176; font-size: 13px; font-weight: 600; }
 .nav-links a:hover, .text-link:hover { color: #1d5fa8; }
+.nav-links a.active:not(.nav-contact) { color: #163c70; }
 .nav-contact { display: inline-flex; align-items: center; gap: 7px; padding: 11px 15px; color: #fff !important; background: #163c70; border-radius: 8px; }
 .menu-toggle { display: none; border: 0; background: transparent; color: #172438; }
 .hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 58px; padding-block: 88px 96px; }

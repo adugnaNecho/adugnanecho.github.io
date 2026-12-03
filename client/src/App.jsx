@@ -23,6 +23,21 @@ const researchIcons = {
   cpu: Cpu,
 };
 
+const pageLabels = {
+  home: "Home",
+  about: "About",
+  experience: "Experience",
+  research: "Research",
+  projects: "Projects",
+  publications: "Publications",
+  contact: "Contact",
+};
+
+function getPageFromHash() {
+  const page = window.location.hash.slice(1);
+  return Object.hasOwn(pageLabels, page) ? page : "home";
+}
+
 function SectionHeading({ eyebrow, title, description }) {
   return (
     <div className="section-heading">
@@ -35,8 +50,23 @@ function SectionHeading({ eyebrow, title, description }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(getPageFromHash);
   const [portfolio, setPortfolio] = useState(defaultPortfolio);
   const [contentError, setContentError] = useState("");
+
+  useEffect(() => {
+    const handlePageChange = () => {
+      setCurrentPage(getPageFromHash());
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.addEventListener("hashchange", handlePageChange);
+    return () => window.removeEventListener("hashchange", handlePageChange);
+  }, []);
+
+  useEffect(() => {
+    document.title = `${pageLabels[currentPage]} | Adugna Necho Mulatu`;
+  }, [currentPage]);
 
   useEffect(() => {
     let active = true;
@@ -62,12 +92,12 @@ function App() {
   }, []);
 
   const navItems = [
-    ["About", "#about"],
-    ["Experience", "#experience"],
-    ["Research", "#research"],
-    ["Projects", "#projects"],
-    ["Publications", "#publications"],
-    ["Contact", "#contact"],
+    ["About", "about"],
+    ["Experience", "experience"],
+    ["Research", "research"],
+    ["Projects", "projects"],
+    ["Publications", "publications"],
+    ["Contact", "contact"],
   ];
 
   return (
@@ -82,8 +112,14 @@ function App() {
           className={`nav-links ${menuOpen ? "nav-open" : ""}`}
           aria-label="Primary navigation"
         >
-          {navItems.map(([label, href]) => (
-            <a key={label} href={href} onClick={() => setMenuOpen(false)}>
+          {navItems.map(([label, page]) => (
+            <a
+              key={label}
+              href={`#${page}`}
+              className={currentPage === page ? "active" : undefined}
+              aria-current={currentPage === page ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
               {label}
             </a>
           ))}
@@ -109,6 +145,8 @@ function App() {
             {contentError}
           </p>
         )}
+        {currentPage === "home" && (
+          <>
         <section id="home" className="hero section-wrap">
           <div className="hero-copy">
             <div className="availability"><span /> {portfolio.profile.availability}</div>
@@ -148,7 +186,10 @@ function App() {
             <div><span className="credential-label">RESEARCH DOMAIN</span><strong>{portfolio.profile.credentialResearchDomain}</strong></div>
           </div>
         </section>
+          </>
+        )}
 
+        {currentPage === "about" && (
         <section id="about" className="section-wrap section-padding about-section">
           <div className="about-left">
             <SectionHeading eyebrow="ABOUT" title="Research grounded in engineering." />
@@ -179,7 +220,9 @@ function App() {
             <a className="text-link" href="#contact">Discuss a collaboration <ChevronRight size={16} /></a>
           </div>
         </section>
+        )}
 
+        {currentPage === "experience" && (
         <section id="experience" className="section-wrap section-padding">
           <SectionHeading
             eyebrow="EXPERIENCE & TEACHING"
@@ -239,7 +282,9 @@ function App() {
             </details>
           </div>
         </section>
+        )}
 
+        {currentPage === "research" && (
         <section id="research" className="section-padding section-muted">
           <div className="section-wrap">
             <SectionHeading
@@ -262,7 +307,9 @@ function App() {
             </div>
           </div>
         </section>
+        )}
 
+        {currentPage === "projects" && (
         <section id="projects" className="section-wrap section-padding">
           <SectionHeading
             eyebrow="PROJECTS & INITIATIVES"
@@ -284,7 +331,9 @@ function App() {
             ))}
           </div>
         </section>
+        )}
 
+        {currentPage === "publications" && (
         <section id="publications" className="section-padding section-muted">
           <div className="section-wrap publications-layout">
             <div>
@@ -332,7 +381,9 @@ function App() {
             </div>
           </div>
         </section>
+        )}
 
+        {currentPage === "contact" && (
         <section id="contact" className="section-wrap section-padding contact-section">
           <div className="contact-card">
             <div className="contact-copy">
@@ -353,12 +404,13 @@ function App() {
             </div>
           </div>
         </section>
+        )}
       </main>
 
       <footer className="site-footer section-wrap">
         <a href="#home" className="footer-brand"><span className="brand-mark">AN</span> {portfolio.profile.name}</a>
         <span>Academic website · {new Date().getFullYear()}</span>
-        <a href="#home" className="back-top">Back to top ↑</a>
+        <a href="#home" className="back-top">Home ↑</a>
       </footer>
     </div>
   );

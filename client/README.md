@@ -2,6 +2,8 @@
 
 Personal academic website for research, publications, professional experience, fellowships, training, and courses taught.
 
+The top navigation opens one content page at a time (About, Experience, Research, Projects, Publications, or Contact). Browser Back and Forward work between pages; the site logo returns to Home.
+
 ## Run locally
 
 Requirements: Node.js and npm.
