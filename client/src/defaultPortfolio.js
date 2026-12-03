@@ -9,8 +9,9 @@ const defaultPortfolio = {
     portraitUrl: "/adu-pic.jpg",
     portraitAlt: "Portrait of Adugna Necho Mulatu",
     availability: "Academic researcher · Educator · Engineer",
-    heroHeadline: "Engineering dependable systems for a",
-    heroHighlight: "connected world.",
+    heroHeadline: "Computer engineering research in",
+    heroHighlight:
+      "embedded systems, IoT/IIoT, embedded and edge AI, and emerging Physical AI.",
     heroIntroduction:
       "I am Adugna Necho Mulatu, an Assistant Professor in Computer Engineering at Bahir Dar University and an institutional postdoctoral fellow at the Indian Institute of Science (IISc), Bengaluru. My work explores dependable wireless networks, Industrial IoT, adaptive communication, and intelligent embedded systems.",
     aboutLead:
