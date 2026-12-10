@@ -14,6 +14,7 @@ The website includes:
 - Research areas
 - Projects and initiatives
 - Publications
+- A downloadable PDF CV generated from the current published portfolio content
 - Contact details and professional profile links
 - A browser-based `/admin` content editor powered by Sanity
 
@@ -133,6 +134,15 @@ Use **Profile and homepage** to edit:
 | Research-domain credential | Research-domain credential strip |
 | Professional profile links | Contact-page list of external links |
 | Google Scholar profile URL | Publications-page link |
+
+### Downloadable CV
+
+Use **Download CV** in the website navigation or homepage to download a PDF.
+The CV is generated in the browser from the current published portfolio, so
+changes made in Sanity are reflected in the next download. It includes profile
+and contact details, education, experience, fellowships, research areas,
+projects, publications, teaching, training, awards, and any published student
+and mentee entries.
 
 For portrait uploads:
 

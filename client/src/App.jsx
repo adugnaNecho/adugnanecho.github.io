@@ -54,6 +54,18 @@ function App() {
   const [currentPage, setCurrentPage] = useState(getPageFromHash);
   const [portfolio, setPortfolio] = useState(defaultPortfolio);
   const [contentError, setContentError] = useState("");
+  const [cvError, setCvError] = useState("");
+
+  async function handleCVDownload() {
+    try {
+      const { downloadCV } = await import("./generateCV.js");
+      downloadCV(portfolio);
+      setCvError("");
+    } catch (error) {
+      console.error("Could not generate the CV PDF.", error);
+      setCvError("The CV could not be generated. Please try again later.");
+    }
+  }
 
   useEffect(() => {
     const handlePageChange = () => {
@@ -140,6 +152,14 @@ function App() {
           <a className="nav-contact" href="#contact">
             Get in touch <ArrowUpRight size={15} />
           </a>
+          <button
+            className="nav-cv"
+            type="button"
+            aria-label="Download curriculum vitae as PDF"
+            onClick={handleCVDownload}
+          >
+            Download CV
+          </button>
         </nav>
         <button
           className="menu-toggle"
@@ -159,6 +179,11 @@ function App() {
             {contentError}
           </p>
         )}
+        {cvError && (
+          <p className="content-load-warning" role="status">
+            {cvError}
+          </p>
+        )}
         {currentPage === "home" && (
           <>
         <section id="home" className="hero section-wrap">
@@ -170,6 +195,13 @@ function App() {
               <a className="button button-primary" href="#research">
                 Explore my research <ArrowUpRight size={17} />
               </a>
+              <button
+                className="button button-secondary"
+                type="button"
+                onClick={handleCVDownload}
+              >
+                <FileText size={17} /> Download CV (PDF)
+              </button>
             </div>
             <div className="hero-meta">
               <span><MapPin size={15} /> {portfolio.profile.location}</span>

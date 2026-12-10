@@ -27,6 +27,8 @@ button { font: inherit; }
 .nav-links a:hover, .text-link:hover { color: #1d5fa8; }
 .nav-links a.active:not(.nav-contact) { color: #163c70; }
 .nav-contact { display: inline-flex; align-items: center; gap: 7px; padding: 11px 15px; color: #fff !important; background: #163c70; border-radius: 8px; }
+.nav-cv { padding: 10px 13px; border: 1px solid #dbe5f0; border-radius: 8px; color: #245d99; background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+.nav-cv:hover, .button-secondary:hover { background: #f1f5f9; }
 .menu-toggle { display: none; border: 0; background: transparent; color: #172438; }
 .hero { padding-block: 88px 96px; }
 .hero-copy { max-width: 1020px; margin-inline: auto; text-align: center; }
@@ -40,6 +42,7 @@ button { font: inherit; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { color: #fff; background: #163c70; }
 .button-primary:hover { background: #22538d; }
+.button-secondary { border: 1px solid #dbe5f0; color: #245d99; background: #fff; cursor: pointer; }
 .hero-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 34px; color: #6d7a8c; font-size: 12px; }
 .hero-meta span { display: flex; align-items: center; gap: 7px; }
 .credentials-strip { border-block: 1px solid #edf0f5; background: #fbfcfe; }
@@ -165,6 +168,7 @@ button { font: inherit; }
   .students-grid { grid-template-columns: 1fr; }
   .home-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-card { grid-template-columns: 1fr; gap: 30px; padding: 38px; }
+  .nav-cv { display: none; }
 }
 @media (max-width: 640px) {
   .section-wrap, .site-header { width: min(100% - 32px, 1160px); }
@@ -174,6 +178,7 @@ button { font: inherit; }
   .menu-toggle { display: block; cursor: pointer; }
   .nav-links { display: none; position: absolute; z-index: 20; top: 68px; left: 0; right: 0; padding: 20px 24px; flex-direction: column; align-items: stretch; gap: 18px; background: white; border-bottom: 1px solid #e8edf3; box-shadow: 0 12px 25px #102b4d10; }
   .nav-links.nav-open { display: flex; }
+  .nav-links.nav-open .nav-cv { display: block; }
   .nav-contact { justify-content: center; }
   .hero { padding-block: 54px 65px; }
   .hero h1 { font-size: clamp(32px, 8.5vw, 36px); }
