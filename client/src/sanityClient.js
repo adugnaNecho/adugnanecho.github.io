@@ -1,7 +1,8 @@
 import { createClient } from "@sanity/client";
 import defaultPortfolio from "./defaultPortfolio.js";
 
-const projectId = import.meta.env.VITE_SANITY_PROJECT_ID;
+const projectId =
+  import.meta.env.VITE_SANITY_PROJECT_ID || "4ml5e4pg";
 const dataset = import.meta.env.VITE_SANITY_DATASET || "production";
 
 const client = projectId

@@ -311,7 +311,9 @@ Complete this setup once.
 1. Create a Sanity project at https://www.sanity.io/manage.
 2. Create or select the `production` dataset.
 3. Record the project ID.
-4. Add `VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET=production`.
+4. Add `VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET=production`. The website also
+includes the public project ID `4ml5e4pg` as a fallback, so `/admin` works
+without requiring local environment variables.
 5. Add project members who need editing access.
 6. Ensure the production dataset is readable for published content.
 7. Add allowed origins for each Studio host:
