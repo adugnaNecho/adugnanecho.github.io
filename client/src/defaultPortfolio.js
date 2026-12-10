@@ -53,7 +53,7 @@ const defaultPortfolio = {
     },
     {
       period: "2008–2013",
-      degree: "BSc in Information Technology",
+      degree: "BSc in Computer Engineering",
       institution: "Adama Science and Technology University",
     },
   ],
