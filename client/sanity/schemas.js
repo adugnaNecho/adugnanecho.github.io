@@ -174,5 +174,11 @@ export const portfolioSchema = [
       defineField({ name: "projects", title: "Projects", type: "array", of: [{ type: "projectItem" }] }),
       defineField({ name: "publications", title: "Publications", type: "array", of: [{ type: "publicationItem" }] }),
     ],
+    preview: {
+      select: {
+        title: "profile.name",
+        subtitle: "profile.title",
+      },
+    },
   }),
 ];
