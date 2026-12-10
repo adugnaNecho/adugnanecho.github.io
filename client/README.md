@@ -76,3 +76,16 @@ For local editing, run the site with `npm run dev` from `client/` and visit `htt
 - `src/index.css` contains the site styling and responsive layouts.
 - `public/adu-pic.jpg` is the profile portrait.
 - The full CV PDF is intentionally not included in the repository or public site.
+
+## Full project guide
+
+The repository-level [README](../README.md) contains the complete guide for:
+
+- Running the website locally
+- Editing every page and field in `/admin`
+- Adding portraits and profile links
+- Updating education, experience, training, research, projects, and publications
+- Configuring Sanity
+- Setting Vercel environment variables
+- Building, validating, committing, pushing, and deploying
+- Troubleshooting production and CMS issues
