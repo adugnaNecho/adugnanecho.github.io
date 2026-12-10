@@ -98,6 +98,14 @@ function App() {
     ["Projects", "projects"],
     ["Publications", "publications"],
   ];
+  const homeMenuItems = [
+    ["About", "about", "Biography, education, and recognition."],
+    ["Experience", "experience", "Academic roles, fellowships, and teaching."],
+    ["Research", "research", "Research areas and interests."],
+    ["Projects", "projects", "Research, software, and initiatives."],
+    ["Publications", "publications", "Selected scholarly contributions."],
+    ["Contact", "contact", "Contact details and professional profiles."],
+  ];
 
   return (
     <div className="site-shell">
@@ -172,6 +180,25 @@ function App() {
             <div><span className="credential-label">DISCIPLINE</span><strong>{portfolio.profile.credentialDiscipline}</strong></div>
             <div><span className="credential-label">RESEARCH DOMAIN</span><strong>{portfolio.profile.credentialResearchDomain}</strong></div>
           </div>
+        </section>
+        <section className="home-menu section-wrap section-padding">
+          <SectionHeading
+            eyebrow="EXPLORE"
+            title="Explore the website"
+            description="Choose a section to learn more about my work and experience."
+          />
+          <nav className="home-menu-grid" aria-label="Website sections">
+            {homeMenuItems.map(([label, page, description], index) => (
+              <a className="home-menu-card" href={`#${page}`} key={page}>
+                <span className="home-menu-number">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{label}</h3>
+                  <p>{description}</p>
+                </div>
+                <ChevronRight size={18} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
         </section>
           </>
         )}
