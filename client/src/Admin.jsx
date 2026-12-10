@@ -1,9 +1,10 @@
 import { lazy, Suspense } from "react";
 
 const AdminStudio = lazy(() => import("./AdminStudio.jsx"));
+const projectId = import.meta.env.VITE_SANITY_PROJECT_ID || "4ml5e4pg";
 
 function Admin() {
-  if (!import.meta.env.VITE_SANITY_PROJECT_ID) {
+  if (!projectId) {
     return (
       <main className="admin-setup">
         <h1>Website content editor setup</h1>
