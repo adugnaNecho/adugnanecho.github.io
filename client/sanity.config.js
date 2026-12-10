@@ -5,6 +5,7 @@ import { portfolioSchema } from "./sanity/schemas.js";
 export default defineConfig({
   name: "personal-website",
   title: "Adugna Necho Mulatu — Website",
+  basePath: "/admin",
   projectId: import.meta.env.VITE_SANITY_PROJECT_ID || "4ml5e4pg",
   dataset: import.meta.env.VITE_SANITY_DATASET || "production",
   plugins: [
