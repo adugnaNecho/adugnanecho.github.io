@@ -170,6 +170,7 @@ const defaultPortfolio = {
       tags: ["Embedded systems", "IoT", "Experimentation"],
     },
   ],
+  students: [],
   projects: [
     {
       name: "DACSIV-TSCH",

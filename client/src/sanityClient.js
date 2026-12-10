@@ -49,6 +49,7 @@ export async function fetchPortfolio() {
     trainings: portfolio.trainings ?? defaultPortfolio.trainings,
     coursesTaught: portfolio.coursesTaught ?? defaultPortfolio.coursesTaught,
     research: portfolio.research ?? defaultPortfolio.research,
+    students: portfolio.students ?? defaultPortfolio.students,
     projects: portfolio.projects ?? defaultPortfolio.projects,
     publications: portfolio.publications ?? defaultPortfolio.publications,
   };

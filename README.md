@@ -214,6 +214,15 @@ Use **Research areas**. Each entry contains:
 To add a tag, add an item to the tags array. Tags are shown as labels under the
 research card.
 
+### Students and mentees
+
+Use **Students and mentees** to add current students, alumni, and mentees with
+their projects. Each entry can include a name, status, program or degree,
+period, project or research topic, description, and public profile/project URL.
+The Students link and page appear on the website once at least one entry is
+published. Only publish student details and links that they have agreed to make
+public.
+
 ### Projects
 
 Use **Projects**. Each entry contains:

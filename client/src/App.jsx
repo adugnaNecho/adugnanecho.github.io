@@ -28,6 +28,7 @@ const pageLabels = {
   about: "About",
   experience: "Experience",
   research: "Research",
+  students: "Students & mentees",
   projects: "Projects",
   publications: "Publications",
   contact: "Contact",
@@ -95,6 +96,7 @@ function App() {
     ["About", "about"],
     ["Experience", "experience"],
     ["Research", "research"],
+    ...(portfolio.students.length ? [["Students", "students"]] : []),
     ["Projects", "projects"],
     ["Publications", "publications"],
   ];
@@ -102,6 +104,9 @@ function App() {
     ["About", "about", "Biography, education, and recognition."],
     ["Experience", "experience", "Academic roles, fellowships, and teaching."],
     ["Research", "research", "Research areas and interests."],
+    ...(portfolio.students.length
+      ? [["Students", "students", "Students, mentees, and their projects."]]
+      : []),
     ["Projects", "projects", "Research, software, and initiatives."],
     ["Publications", "publications", "Selected scholarly contributions."],
     ["Contact", "contact", "Contact details and professional profiles."],
@@ -319,6 +324,43 @@ function App() {
                 );
               })}
             </div>
+          </div>
+        </section>
+        )}
+
+        {currentPage === "students" && portfolio.students.length > 0 && (
+        <section id="students" className="section-wrap section-padding">
+          <SectionHeading
+            eyebrow="STUDENTS & MENTEES"
+            title="Students and mentees"
+            description="Student research, projects, and mentorship."
+          />
+          <div className="students-grid">
+            {portfolio.students.map((student) => (
+              <article
+                className="student-card"
+                key={student._key ?? `${student.name}-${student.projectTitle}`}
+              >
+                <div className="student-meta">
+                  {student.status && <span className="student-status">{student.status}</span>}
+                  {student.period && <span>{student.period}</span>}
+                </div>
+                <h3>{student.name}</h3>
+                {student.program && <p className="student-program">{student.program}</p>}
+                {student.projectTitle && <h4>{student.projectTitle}</h4>}
+                {student.projectDescription && <p>{student.projectDescription}</p>}
+                {student.profileUrl && (
+                  <a
+                    className="text-link"
+                    href={student.profileUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View profile or project <ArrowUpRight size={15} />
+                  </a>
+                )}
+              </article>
+            ))}
           </div>
         </section>
         )}

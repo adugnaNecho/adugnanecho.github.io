@@ -99,6 +99,33 @@ const projectItem = defineType({
   preview: { select: { title: "name", subtitle: "status" } },
 });
 
+const studentItem = defineType({
+  name: "studentItem",
+  title: "Student or mentee",
+  type: "object",
+  fields: [
+    defineField({ name: "name", title: "Student or mentee name", type: "string", validation: (rule) => rule.required() }),
+    defineField({
+      name: "status",
+      title: "Status",
+      type: "string",
+      options: {
+        list: [
+          { title: "Current student", value: "Current" },
+          { title: "Alumni", value: "Alumni" },
+          { title: "Mentee", value: "Mentee" },
+        ],
+      },
+    }),
+    defineField({ name: "program", title: "Program or degree", type: "string" }),
+    defineField({ name: "period", title: "Period", type: "string" }),
+    defineField({ name: "projectTitle", title: "Project or research topic", type: "string" }),
+    defineField({ name: "projectDescription", title: "Project description", type: "text", rows: 4 }),
+    defineField({ name: "profileUrl", title: "Public profile or project URL", type: "url" }),
+  ],
+  preview: { select: { title: "name", subtitle: "projectTitle" } },
+});
+
 const publicationItem = defineType({
   name: "publicationItem",
   title: "Publication",
@@ -120,6 +147,7 @@ export const portfolioSchema = [
   trainingItem,
   researchItem,
   projectItem,
+  studentItem,
   publicationItem,
   defineType({
     name: "portfolio",
@@ -171,6 +199,7 @@ export const portfolioSchema = [
       defineField({ name: "coursesTaught", title: "Courses taught", type: "array", of: [{ type: "string" }] }),
       defineField({ name: "trainings", title: "Training and workshops", type: "array", of: [{ type: "trainingItem" }] }),
       defineField({ name: "research", title: "Research areas", type: "array", of: [{ type: "researchItem" }] }),
+      defineField({ name: "students", title: "Students and mentees", type: "array", of: [{ type: "studentItem" }] }),
       defineField({ name: "projects", title: "Projects", type: "array", of: [{ type: "projectItem" }] }),
       defineField({ name: "publications", title: "Publications", type: "array", of: [{ type: "publicationItem" }] }),
     ],
