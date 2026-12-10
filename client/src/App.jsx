@@ -26,6 +26,7 @@ const researchIcons = {
 const pageLabels = {
   home: "Home",
   about: "About",
+  cv: "Curriculum Vitae",
   experience: "Experience",
   research: "Research",
   students: "Students & mentees",
@@ -54,18 +55,6 @@ function App() {
   const [currentPage, setCurrentPage] = useState(getPageFromHash);
   const [portfolio, setPortfolio] = useState(defaultPortfolio);
   const [contentError, setContentError] = useState("");
-  const [cvError, setCvError] = useState("");
-
-  async function handleCVDownload() {
-    try {
-      const { downloadCV } = await import("./generateCV.js");
-      downloadCV(portfolio);
-      setCvError("");
-    } catch (error) {
-      console.error("Could not generate the CV PDF.", error);
-      setCvError("The CV could not be generated. Please try again later.");
-    }
-  }
 
   useEffect(() => {
     const handlePageChange = () => {
@@ -106,6 +95,7 @@ function App() {
 
   const navItems = [
     ["About", "about"],
+    ["CV", "cv"],
     ["Experience", "experience"],
     ["Research", "research"],
     ...(portfolio.students.length ? [["Students", "students"]] : []),
@@ -114,6 +104,7 @@ function App() {
   ];
   const homeMenuItems = [
     ["About", "about", "Biography, education, and recognition."],
+    ["CV", "cv", "Read my academic curriculum vitae."],
     ["Experience", "experience", "Academic roles, fellowships, and teaching."],
     ["Research", "research", "Research areas and interests."],
     ...(portfolio.students.length
@@ -152,14 +143,6 @@ function App() {
           <a className="nav-contact" href="#contact">
             Get in touch <ArrowUpRight size={15} />
           </a>
-          <button
-            className="nav-cv"
-            type="button"
-            aria-label="Download curriculum vitae as PDF"
-            onClick={handleCVDownload}
-          >
-            Download CV
-          </button>
         </nav>
         <button
           className="menu-toggle"
@@ -179,11 +162,6 @@ function App() {
             {contentError}
           </p>
         )}
-        {cvError && (
-          <p className="content-load-warning" role="status">
-            {cvError}
-          </p>
-        )}
         {currentPage === "home" && (
           <>
         <section id="home" className="hero section-wrap">
@@ -195,13 +173,6 @@ function App() {
               <a className="button button-primary" href="#research">
                 Explore my research <ArrowUpRight size={17} />
               </a>
-              <button
-                className="button button-secondary"
-                type="button"
-                onClick={handleCVDownload}
-              >
-                <FileText size={17} /> Download CV (PDF)
-              </button>
             </div>
             <div className="hero-meta">
               <span><MapPin size={15} /> {portfolio.profile.location}</span>
@@ -238,6 +209,217 @@ function App() {
           </nav>
         </section>
           </>
+        )}
+
+        {currentPage === "cv" && (
+        <section id="cv" className="cv-page section-wrap section-padding">
+          <header className="cv-header">
+            <div>
+              <p className="eyebrow">CURRICULUM VITAE</p>
+              <h1>{portfolio.profile.name}</h1>
+              <p className="cv-title">{portfolio.profile.title}</p>
+              <p className="cv-affiliation">
+                {[portfolio.profile.institution, portfolio.profile.postdoctoralInstitution]
+                  .filter(Boolean)
+                  .join(" | ")}
+              </p>
+            </div>
+            <div className="cv-contact">
+              <a href={`mailto:${portfolio.profile.email}`}>{portfolio.profile.email}</a>
+              <span>{portfolio.profile.location}</span>
+            </div>
+          </header>
+
+          <div className="cv-content">
+            <section className="cv-section" aria-labelledby="cv-profile-heading">
+              <h2 id="cv-profile-heading">Professional profile</h2>
+              <p className="cv-lead">{portfolio.profile.aboutLead}</p>
+              {portfolio.profile.aboutParagraphs.map((paragraph, index) => (
+                <p key={`${index}-${paragraph}`}>{paragraph}</p>
+              ))}
+            </section>
+
+            <section className="cv-section" aria-labelledby="cv-education-heading">
+              <h2 id="cv-education-heading">Education</h2>
+              <ol className="cv-entry-list">
+                {portfolio.education.map((item) => (
+                  <li className="cv-entry" key={item._key ?? item.degree}>
+                    <span className="cv-date">{item.period}</span>
+                    <div className="cv-entry-content">
+                      <h3>{item.degree}</h3>
+                      <p>{item.institution}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section className="cv-section" aria-labelledby="cv-experience-heading">
+              <h2 id="cv-experience-heading">Academic and professional experience</h2>
+              <ol className="cv-entry-list">
+                {portfolio.experience.map((item) => (
+                  <li
+                    className="cv-entry"
+                    key={item._key ?? `${item.role}-${item.organization}-${item.period}`}
+                  >
+                    <span className="cv-date">{item.period}</span>
+                    <div className="cv-entry-content">
+                      <h3>{item.role}</h3>
+                      <p className="cv-entry-subtitle">{item.organization}</p>
+                      <p>{item.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section className="cv-section" aria-labelledby="cv-fellowships-heading">
+              <h2 id="cv-fellowships-heading">Fellowships and research visits</h2>
+              <ol className="cv-entry-list">
+                {portfolio.fellowships.map((item) => (
+                  <li className="cv-entry" key={item._key ?? item.name}>
+                    <span className="cv-date">{item.period}</span>
+                    <div className="cv-entry-content">
+                      <h3>{item.name}</h3>
+                      <p>{item.organization}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section className="cv-section" aria-labelledby="cv-research-heading">
+              <h2 id="cv-research-heading">Research areas</h2>
+              <div className="cv-research-list">
+                {portfolio.research.map((item) => (
+                  <article className="cv-research-item" key={item._key ?? item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    {item.tags?.length > 0 && (
+                      <p className="cv-keywords">Focus: {item.tags.join(", ")}</p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section className="cv-section" aria-labelledby="cv-projects-heading">
+              <h2 id="cv-projects-heading">Selected projects and initiatives</h2>
+              <ol className="cv-entry-list">
+                {portfolio.projects.map((item) => (
+                  <li className="cv-entry" key={item._key ?? item.name}>
+                    <span className="cv-date">{item.period || item.status}</span>
+                    <div className="cv-entry-content">
+                      <h3>{item.name}</h3>
+                      {item.subtitle && <p className="cv-entry-subtitle">{item.subtitle}</p>}
+                      <p>{item.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section className="cv-section" aria-labelledby="cv-publications-heading">
+              <h2 id="cv-publications-heading">Selected publications</h2>
+              <ol className="cv-publications">
+                {portfolio.publications.map((item) => {
+                  const doi = item.doi?.replace(/^https?:\/\/doi\.org\//, "");
+                  const publicationUrl = doi
+                    ? `https://doi.org/${doi}`
+                    : item.citationId
+                      ? `https://scholar.google.com/citations?view_op=view_citation&user=Q7aExH4AAAAJ&citation_for_view=Q7aExH4AAAAJ:${item.citationId}`
+                      : null;
+
+                  return (
+                    <li key={item._key ?? item.citationId ?? item.title}>
+                      {publicationUrl ? (
+                        <a href={publicationUrl} target="_blank" rel="noreferrer">
+                          {item.title} <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        item.title
+                      )}
+                      <span>{item.venue}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+
+            <section className="cv-section" aria-labelledby="cv-teaching-heading">
+              <h2 id="cv-teaching-heading">Teaching</h2>
+              <h3 className="cv-subheading">Courses taught</h3>
+              <ul className="cv-course-list">
+                {portfolio.coursesTaught.map((course) => <li key={course}>{course}</li>)}
+              </ul>
+            </section>
+
+            <section className="cv-section" aria-labelledby="cv-training-heading">
+              <h2 id="cv-training-heading">Professional training and workshops</h2>
+              <ul className="cv-training-list">
+                {portfolio.trainings.map((item) => (
+                  <li key={item._key ?? item.name}>
+                    <span>{item.period}</span>
+                    <strong>{item.name}</strong>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {(portfolio.award.title || portfolio.award.description) && (
+              <section className="cv-section" aria-labelledby="cv-awards-heading">
+                <h2 id="cv-awards-heading">Awards and recognition</h2>
+                <h3 className="cv-award-title">{portfolio.award.title}</h3>
+                <p>{portfolio.award.description}</p>
+              </section>
+            )}
+
+            {portfolio.students.length > 0 && (
+              <section className="cv-section" aria-labelledby="cv-students-heading">
+                <h2 id="cv-students-heading">Students and mentees</h2>
+                <ol className="cv-entry-list">
+                  {portfolio.students.map((item) => (
+                    <li
+                      className="cv-entry"
+                      key={item._key ?? `${item.name}-${item.projectTitle}`}
+                    >
+                      <span className="cv-date">{item.period || item.status}</span>
+                      <div className="cv-entry-content">
+                        <h3>{item.name}</h3>
+                        {item.program && <p className="cv-entry-subtitle">{item.program}</p>}
+                        {item.projectTitle && <p><strong>{item.projectTitle}</strong></p>}
+                        {item.projectDescription && <p>{item.projectDescription}</p>}
+                        {item.profileUrl && (
+                          <a href={item.profileUrl} target="_blank" rel="noreferrer">
+                            Profile or project link <ArrowUpRight size={14} aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            <section className="cv-section" aria-labelledby="cv-profiles-heading">
+              <h2 id="cv-profiles-heading">Professional profiles</h2>
+              <ul className="cv-profile-list">
+                {portfolio.profile.profileLinks.map(({ label, url }) => (
+                  <li key={label}>
+                    <a href={url} target="_blank" rel="noreferrer">{label}</a>
+                  </li>
+                ))}
+                {portfolio.profile.scholarProfileUrl && (
+                  <li>
+                    <a href={portfolio.profile.scholarProfileUrl} target="_blank" rel="noreferrer">
+                      Google Scholar
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </section>
+          </div>
+        </section>
         )}
 
         {currentPage === "about" && (
