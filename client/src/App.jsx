@@ -97,6 +97,14 @@ function getStudentResearch(portfolio) {
   );
 }
 
+function getProjectDisplay(item) {
+  const hasUnspecifiedDate = /dates? not specified in CV/i.test(item.period ?? "");
+  return {
+    period: hasUnspecifiedDate ? "" : item.period,
+    status: hasUnspecifiedDate ? "Initiatives" : item.status,
+  };
+}
+
 function StudentResearchSection({ students, linkTo, linkLabel, title = "Student research domains" }) {
   if (!students.length) {
     return null;
@@ -407,16 +415,19 @@ function App() {
             <section className="cv-section" aria-labelledby="cv-projects-heading">
               <h2 id="cv-projects-heading">Selected projects and initiatives</h2>
               <ol className="cv-entry-list">
-                {portfolio.projects.map((item) => (
-                  <li className="cv-entry" key={item._key ?? item.name}>
-                    <span className="cv-date">{item.period || item.status}</span>
-                    <div className="cv-entry-content">
-                      <h3>{item.name}</h3>
-                      {item.subtitle && <p className="cv-entry-subtitle">{item.subtitle}</p>}
-                      <p>{item.description}</p>
-                    </div>
-                  </li>
-                ))}
+                {portfolio.projects.map((item) => {
+                  const { period, status } = getProjectDisplay(item);
+                  return (
+                    <li className="cv-entry" key={item._key ?? item.name}>
+                      <span className="cv-date">{period || status}</span>
+                      <div className="cv-entry-content">
+                        <h3>{item.name}</h3>
+                        {item.subtitle && <p className="cv-entry-subtitle">{item.subtitle}</p>}
+                        <p>{item.description}</p>
+                      </div>
+                    </li>
+                  );
+                })}
               </ol>
             </section>
 
@@ -808,21 +819,24 @@ function App() {
             title="Student research projects"
           />
           <div className="project-list">
-            {portfolio.projects.map((project, index) => (
-              <article className="project-row" key={project._key ?? project.name}>
-                <div className="project-number">{String(index + 1).padStart(2, "0")}</div>
-                <div className="project-main">
-                  <div className="project-meta">
-                    <span className="project-status">{project.status}</span>
-                    {project.period && <span className="project-period">{project.period}</span>}
+            {portfolio.projects.map((project, index) => {
+              const { period, status } = getProjectDisplay(project);
+              return (
+                <article className="project-row" key={project._key ?? project.name}>
+                  <div className="project-number">{String(index + 1).padStart(2, "0")}</div>
+                  <div className="project-main">
+                    <div className="project-meta">
+                      <span className="project-status">{status}</span>
+                      {period && <span className="project-period">{period}</span>}
+                    </div>
+                    <h3>{project.name}</h3>
+                    <h4>{project.subtitle}</h4>
+                    <p>{project.description}</p>
                   </div>
-                  <h3>{project.name}</h3>
-                  <h4>{project.subtitle}</h4>
-                  <p>{project.description}</p>
-                </div>
-                <a href="#contact" className="project-link" aria-label={`Ask about ${project.name}`}><ArrowUpRight /></a>
-              </article>
-            ))}
+                  <a href="#contact" className="project-link" aria-label={`Ask about ${project.name}`}><ArrowUpRight /></a>
+                </article>
+              );
+            })}
           </div>
         </section>
         )}

@@ -475,16 +475,16 @@ const defaultPortfolio = {
       subtitle: "Bahir Dar City Education Office · Tana Haik and Facilo Schools",
       description:
         "Consulting with the Bahir Dar City Education Office, Tana Haik, and Facilo Schools to support smart classroom development.",
-      period: "Ongoing · dates not specified in CV",
-      status: "Consultancy",
+      period: "",
+      status: "Initiatives",
     },
     {
       name: "Bahir Dar City Smart City Initiative Proposal",
       subtitle: "MSc and PhD program components",
       description:
         "Developed a proposal to support the Bahir Dar City Smart City initiative, including MSc and PhD program components. The proposal is pending due to lack of funding.",
-      period: "Date not specified in CV",
-      status: "Proposal · pending funding",
+      period: "",
+      status: "Initiatives",
     },
     {
       name: "Teff Yield Prediction Using Machine Learning",
