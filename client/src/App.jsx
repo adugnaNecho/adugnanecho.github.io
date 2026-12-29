@@ -485,6 +485,11 @@ function App() {
                                 Profile or project link <ArrowUpRight size={14} aria-hidden="true" />
                               </a>
                             )}
+                            {item.proposalUrl && (
+                              <a href={item.proposalUrl} target="_blank" rel="noreferrer">
+                                Read research proposal <ArrowUpRight size={14} aria-hidden="true" />
+                              </a>
+                            )}
                           </div>
                         </li>
                       ))}
@@ -674,6 +679,16 @@ function App() {
                             rel="noreferrer"
                           >
                             View profile or project <ArrowUpRight size={15} />
+                          </a>
+                        )}
+                        {student.proposalUrl && (
+                          <a
+                            className="text-link"
+                            href={student.proposalUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Read research proposal <ArrowUpRight size={15} />
                           </a>
                         )}
                       </article>

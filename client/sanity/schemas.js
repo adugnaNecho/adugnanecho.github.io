@@ -150,6 +150,7 @@ const studentItem = defineType({
     defineField({ name: "projectTitle", title: "Project or research topic", type: "string" }),
     defineField({ name: "projectDescription", title: "Project description", type: "text", rows: 4 }),
     defineField({ name: "profileUrl", title: "Public profile or project URL", type: "url" }),
+    defineField({ name: "proposalUrl", title: "Public research proposal path or URL", type: "string" }),
   ],
   preview: { select: { title: "name", subtitle: "projectTitle" } },
 });

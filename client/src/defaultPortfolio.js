@@ -286,8 +286,41 @@ const defaultPortfolio = {
       tags: ["Embedded systems", "IoT", "Experimentation"],
     },
   ],
-  mscAdvisees: [],
-  phdStudents: [],
+  mscAdvisees: [
+    {
+      name: "Tibebe Solomon Admasu",
+      status: "Current",
+      program: "MSc in Computer Engineering (Networking and Cybersecurity)",
+      researchArea: "LLM agent security, IoT network management, and prompt injection defense",
+      projectTitle:
+        "TRACE-IoT: A Multidimensional Trust-Aware Defense Framework Against Indirect Prompt Injection in LLM-Based IoT Network Management Agents",
+      projectDescription:
+        "Research proposal on trust-aware defenses for indirect prompt injection in IoT network management agents.",
+      proposalUrl: "/proposals/tibebe-solomon-trace-iot-proposal.pdf",
+    },
+    {
+      name: "Lisanework Teshager",
+      status: "Current",
+      program: "MSc in Computer Engineering (Computer Networks and Cybersecurity)",
+      researchArea: "Cybersecurity incident response and banking security",
+      projectTitle:
+        "Design and Validation of a Risk-Tiered Automated Cybersecurity Incident Response Framework for Banks in Ethiopia",
+      projectDescription:
+        "Research on risk-tiered automation for cybersecurity incident response in Ethiopian banks.",
+    },
+  ],
+  phdStudents: [
+    {
+      name: "Endris Hiyaru",
+      status: "Current",
+      program: "PhD in Computer Engineering (Intelligent and Adaptive Systems)",
+      researchArea: "TinyML, embedded EEG systems, and brain-computer interfaces",
+      projectTitle:
+        "Design and Evaluation of TinyML-Enabled Embedded EEG-Based Brain-Computer Interface Systems for Resource-Constrained Healthcare",
+      projectDescription:
+        "Research on evaluating embedded EEG-based brain-computer interface systems for resource-constrained healthcare.",
+    },
+  ],
   students: [],
   conferenceParticipation: [
     {
