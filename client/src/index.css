@@ -152,7 +152,7 @@ button { font: inherit; }
 .student-research-heading h3 { margin: 0; color: #263b55; font-size: 22px; letter-spacing: -.02em; }
 .student-research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
 .student-research-card { padding: 23px; border: 1px solid #e6ebf2; border-radius: 13px; background: #fff; }
-.student-research-group { margin: 0 0 10px; color: #2d6ba8; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.student-research-group { margin: 0 0 10px; color: #2d6ba8; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
 .student-research-card h4 { margin: 0; color: #263b55; font-size: 16px; line-height: 1.5; }
 .student-research-card h4 a:hover { color: #245d99; }
 .student-research-name { margin: 6px 0 0 !important; color: #718198 !important; font-size: 12px !important; }
