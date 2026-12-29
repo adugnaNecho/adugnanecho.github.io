@@ -33,6 +33,7 @@ const pageLabels = {
   projects: "Projects",
   publications: "Publications",
   contact: "Contact",
+  activities: "Academic Activities",
 };
 
 function getPageFromHash() {
@@ -47,6 +48,40 @@ function SectionHeading({ eyebrow, title, description }) {
       <h2>{title}</h2>
       {description && <p className="section-description">{description}</p>}
     </div>
+  );
+}
+
+function AcademicActivitySection({ title, items, emptyMessage }) {
+  return (
+    <section className="activity-section" aria-label={title}>
+      <h3>{title}</h3>
+      {items.length ? (
+        <div className="activity-list">
+          {items.map((item, index) => (
+            <article className="activity-card" key={item._key ?? `${item.name}-${index}`}>
+              <div className="activity-meta">
+                {item.period && <span>{item.period}</span>}
+                {item.status && <span className="student-status">{item.status}</span>}
+              </div>
+              <h4>{item.name}</h4>
+              {(item.role || item.location) && (
+                <p className="activity-context">
+                  {[item.role, item.location].filter(Boolean).join(" · ")}
+                </p>
+              )}
+              {item.details && <p>{item.details}</p>}
+              {item.url && (
+                <a className="text-link" href={item.url} target="_blank" rel="noreferrer">
+                  More information <ArrowUpRight size={14} />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p className="empty-section">{emptyMessage}</p>
+      )}
+    </section>
   );
 }
 
@@ -98,7 +133,8 @@ function App() {
     ["CV", "cv"],
     ["Experience", "experience"],
     ["Research", "research"],
-    ...(portfolio.students.length ? [["Students", "students"]] : []),
+    ["Students", "students"],
+    ["Academic Activities", "activities"],
     ["Projects", "projects"],
     ["Publications", "publications"],
   ];
@@ -107,9 +143,8 @@ function App() {
     ["CV", "cv", "Read my academic curriculum vitae."],
     ["Experience", "experience", "Academic roles, fellowships, and teaching."],
     ["Research", "research", "Research areas and interests."],
-    ...(portfolio.students.length
-      ? [["Students", "students", "Students, mentees, and their projects."]]
-      : []),
+    ["Students", "students", "MSc advisees, PhD students, and mentees."],
+    ["Academic Activities", "activities", "Conferences, submissions, and forums."],
     ["Projects", "projects", "Research, software, and initiatives."],
     ["Publications", "publications", "Selected scholarly contributions."],
     ["Contact", "contact", "Contact details and professional profiles."],
@@ -165,21 +200,32 @@ function App() {
         {currentPage === "home" && (
           <>
         <section id="home" className="hero section-wrap">
-          <div className="hero-copy">
-            <div className="availability"><span /> {portfolio.profile.availability}</div>
-            <h1>{portfolio.profile.heroHeadline} <span>{portfolio.profile.heroHighlight}</span></h1>
-            <p className="hero-intro">{portfolio.profile.heroIntroduction}</p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#research">
-                Explore my research <ArrowUpRight size={17} />
-              </a>
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <div className="availability"><span /> {portfolio.profile.availability}</div>
+              <h1>{portfolio.profile.heroHeadline} <span>{portfolio.profile.heroHighlight}</span></h1>
+              <p className="hero-intro">{portfolio.profile.heroIntroduction}</p>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#research">
+                  Explore my research <ArrowUpRight size={17} />
+                </a>
+                <a className="button button-secondary" href="#cv">
+                  View academic CV <ArrowUpRight size={17} />
+                </a>
+              </div>
+              <div className="hero-meta">
+                <span><MapPin size={15} /> {portfolio.profile.location}</span>
+                <span><GraduationCap size={16} /> PhD in Computer Engineering</span>
+              </div>
             </div>
-            <div className="hero-meta">
-              <span><MapPin size={15} /> {portfolio.profile.location}</span>
-              <span><GraduationCap size={16} /> PhD in Computer Engineering</span>
+            <div className="hero-portrait">
+              <img src={portfolio.profile.portraitUrl} alt={portfolio.profile.portraitAlt} />
+              <div className="portrait-caption">
+                <strong>{portfolio.profile.name}</strong>
+                <span>{portfolio.profile.title}</span>
+              </div>
             </div>
           </div>
-
         </section>
 
         <section className="credentials-strip">
@@ -366,38 +412,85 @@ function App() {
               </ul>
             </section>
 
-            {(portfolio.award.title || portfolio.award.description) && (
-              <section className="cv-section" aria-labelledby="cv-awards-heading">
-                <h2 id="cv-awards-heading">Awards and recognition</h2>
-                <h3 className="cv-award-title">{portfolio.award.title}</h3>
-                <p>{portfolio.award.description}</p>
+            {portfolio.credlyBadges.length > 0 && (
+              <section className="cv-section" aria-labelledby="cv-credly-heading">
+                <h2 id="cv-credly-heading">Verified certificates and badges</h2>
+                <ol className="cv-entry-list">
+                  {portfolio.credlyBadges.map((badge) => (
+                    <li className="cv-entry" key={badge._key ?? badge.url}>
+                      <span className="cv-date">{badge.issuedOn}</span>
+                      <div className="cv-entry-content">
+                        <h3>{badge.name}</h3>
+                        {badge.issuer && <p className="cv-entry-subtitle">{badge.issuer}</p>}
+                        <a href={badge.url} target="_blank" rel="noreferrer">
+                          Verify badge on Credly <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </section>
             )}
 
-            {portfolio.students.length > 0 && (
-              <section className="cv-section" aria-labelledby="cv-students-heading">
-                <h2 id="cv-students-heading">Students and mentees</h2>
+            {portfolio.awards.length > 0 && (
+              <section className="cv-section" aria-labelledby="cv-awards-heading">
+                <h2 id="cv-awards-heading">Awards and recognition</h2>
                 <ol className="cv-entry-list">
-                  {portfolio.students.map((item) => (
-                    <li
-                      className="cv-entry"
-                      key={item._key ?? `${item.name}-${item.projectTitle}`}
-                    >
-                      <span className="cv-date">{item.period || item.status}</span>
+                  {portfolio.awards.map((award) => (
+                    <li className="cv-entry" key={award._key ?? `${award.title}-${award.period}`}>
+                      <span className="cv-date">{award.period}</span>
                       <div className="cv-entry-content">
-                        <h3>{item.name}</h3>
-                        {item.program && <p className="cv-entry-subtitle">{item.program}</p>}
-                        {item.projectTitle && <p><strong>{item.projectTitle}</strong></p>}
-                        {item.projectDescription && <p>{item.projectDescription}</p>}
-                        {item.profileUrl && (
-                          <a href={item.profileUrl} target="_blank" rel="noreferrer">
-                            Profile or project link <ArrowUpRight size={14} aria-hidden="true" />
+                        <h3>{award.title}</h3>
+                        {award.issuer && <p className="cv-entry-subtitle">{award.issuer}</p>}
+                        {award.description && <p>{award.description}</p>}
+                        {award.url && (
+                          <a href={award.url} target="_blank" rel="noreferrer">
+                            Verify recognition <ArrowUpRight size={14} aria-hidden="true" />
                           </a>
                         )}
                       </div>
                     </li>
                   ))}
                 </ol>
+              </section>
+            )}
+
+            {(portfolio.mscAdvisees.length > 0 ||
+              portfolio.phdStudents.length > 0 ||
+              portfolio.students.length > 0) && (
+              <section className="cv-section" aria-labelledby="cv-students-heading">
+                <h2 id="cv-students-heading">Graduate advisees and mentees</h2>
+                {[
+                  ["MSc advisees", portfolio.mscAdvisees],
+                  ["PhD students", portfolio.phdStudents],
+                  ["Other students and mentees", portfolio.students],
+                ].filter(([, items]) => items.length > 0).map(([group, items]) => (
+                  <div className="cv-student-group" key={group}>
+                    <h3 className="cv-subheading">{group}</h3>
+                    <ol className="cv-entry-list">
+                      {items.map((item) => (
+                        <li
+                          className="cv-entry"
+                          key={item._key ?? `${item.name}-${item.projectTitle}`}
+                        >
+                          <span className="cv-date">{item.period || item.status}</span>
+                          <div className="cv-entry-content">
+                            <h3>{item.name}</h3>
+                            {item.program && <p className="cv-entry-subtitle">{item.program}</p>}
+                            {item.researchArea && <p>Research area: {item.researchArea}</p>}
+                            {item.projectTitle && <p><strong>{item.projectTitle}</strong></p>}
+                            {item.projectDescription && <p>{item.projectDescription}</p>}
+                            {item.profileUrl && (
+                              <a href={item.profileUrl} target="_blank" rel="noreferrer">
+                                Profile or project link <ArrowUpRight size={14} aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
               </section>
             )}
 
@@ -542,39 +635,82 @@ function App() {
         </section>
         )}
 
-        {currentPage === "students" && portfolio.students.length > 0 && (
+        {currentPage === "students" && (
         <section id="students" className="section-wrap section-padding">
           <SectionHeading
-            eyebrow="STUDENTS & MENTEES"
-            title="Students and mentees"
-            description="Student research, projects, and mentorship."
+            eyebrow="GRADUATE SUPERVISION"
+            title="Students and advisees"
+            description="Current graduate advisees and their research, with student information shared by consent."
           />
-          <div className="students-grid">
-            {portfolio.students.map((student) => (
-              <article
-                className="student-card"
-                key={student._key ?? `${student.name}-${student.projectTitle}`}
-              >
-                <div className="student-meta">
-                  {student.status && <span className="student-status">{student.status}</span>}
-                  {student.period && <span>{student.period}</span>}
-                </div>
-                <h3>{student.name}</h3>
-                {student.program && <p className="student-program">{student.program}</p>}
-                {student.projectTitle && <h4>{student.projectTitle}</h4>}
-                {student.projectDescription && <p>{student.projectDescription}</p>}
-                {student.profileUrl && (
-                  <a
-                    className="text-link"
-                    href={student.profileUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    View profile or project <ArrowUpRight size={15} />
-                  </a>
+          <div className="student-groups">
+            {[
+              ["MSc advisees", portfolio.mscAdvisees, "MSc advisee details can be added in the content editor."],
+              ["PhD students", portfolio.phdStudents, "PhD student details can be added in the content editor."],
+              ["Other students and mentees", portfolio.students, "Additional mentees can be added in the content editor."],
+            ].map(([title, students, emptyMessage]) => (
+              <section className="student-group" key={title} aria-label={title}>
+                <h3>{title}</h3>
+                {students.length ? (
+                  <div className="students-grid">
+                    {students.map((student) => (
+                      <article
+                        className="student-card"
+                        key={student._key ?? `${student.name}-${student.projectTitle}`}
+                      >
+                        <div className="student-meta">
+                          {student.status && <span className="student-status">{student.status}</span>}
+                          {student.period && <span>{student.period}</span>}
+                        </div>
+                        <h4>{student.name}</h4>
+                        {student.program && <p className="student-program">{student.program}</p>}
+                        {student.researchArea && <p>Research area: {student.researchArea}</p>}
+                        {student.projectTitle && <h5>{student.projectTitle}</h5>}
+                        {student.projectDescription && <p>{student.projectDescription}</p>}
+                        {student.profileUrl && (
+                          <a
+                            className="text-link"
+                            href={student.profileUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            View profile or project <ArrowUpRight size={15} />
+                          </a>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="empty-section">{emptyMessage}</p>
                 )}
-              </article>
+              </section>
             ))}
+          </div>
+        </section>
+        )}
+
+        {currentPage === "activities" && (
+        <section id="activities" className="section-wrap section-padding">
+          <SectionHeading
+            eyebrow="ACADEMIC ENGAGEMENT"
+            title="Conferences, submissions & forums"
+            description="A record of conference participation, scholarly abstracts and submissions, and academic or professional forum contributions."
+          />
+          <div className="academic-activities">
+            <AcademicActivitySection
+              title="Conference participation"
+              items={portfolio.conferenceParticipation}
+              emptyMessage="Conference presentations and participation can be added in the content editor."
+            />
+            <AcademicActivitySection
+              title="Submissions"
+              items={portfolio.submissions}
+              emptyMessage="Add journal or conference submissions, including their current status."
+            />
+            <AcademicActivitySection
+              title="Forum participation"
+              items={portfolio.forumParticipation}
+              emptyMessage="Add academic, policy, and professional forum participation here."
+            />
           </div>
         </section>
         )}

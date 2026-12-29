@@ -43,13 +43,22 @@ export async function fetchPortfolio() {
     ...portfolio,
     profile,
     award: { ...defaultPortfolio.award, ...portfolio.award },
+    awards: portfolio.awards ?? defaultPortfolio.awards,
     education: portfolio.education ?? defaultPortfolio.education,
     experience: portfolio.experience ?? defaultPortfolio.experience,
     fellowships: portfolio.fellowships ?? defaultPortfolio.fellowships,
     trainings: portfolio.trainings ?? defaultPortfolio.trainings,
+    credlyBadges: portfolio.credlyBadges ?? defaultPortfolio.credlyBadges,
     coursesTaught: portfolio.coursesTaught ?? defaultPortfolio.coursesTaught,
     research: portfolio.research ?? defaultPortfolio.research,
+    mscAdvisees: portfolio.mscAdvisees ?? defaultPortfolio.mscAdvisees,
+    phdStudents: portfolio.phdStudents ?? defaultPortfolio.phdStudents,
     students: portfolio.students ?? defaultPortfolio.students,
+    conferenceParticipation:
+      portfolio.conferenceParticipation ?? defaultPortfolio.conferenceParticipation,
+    submissions: portfolio.submissions ?? defaultPortfolio.submissions,
+    forumParticipation:
+      portfolio.forumParticipation ?? defaultPortfolio.forumParticipation,
     projects: portfolio.projects ?? defaultPortfolio.projects,
     publications: portfolio.publications ?? defaultPortfolio.publications,
   };

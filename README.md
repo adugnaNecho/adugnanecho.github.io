@@ -1,7 +1,7 @@
 # Adugna Necho Mulatu — Personal Academic Website
 
 This repository contains the React/Vite academic website at
-https://personal-website-rho-eight-14.vercel.app.
+https://adugnanecho.github.io.
 
 The website includes:
 
@@ -12,6 +12,8 @@ The website includes:
 - Courses taught
 - Professional training
 - Research areas
+- MSc advisees and PhD students
+- Conference participation, submissions, and forums
 - Projects and initiatives
 - Publications
 - An inline academic CV generated from the current published portfolio content
@@ -25,13 +27,13 @@ The website includes:
 - Tailwind CSS 4
 - Sanity Studio
 - Sanity hosted content
-- Vercel hosting
+- GitHub Pages hosting through GitHub Actions
 - GitHub source control
 
 ## Repository structure
 
 ```text
-personal-website/
+adugnanecho.github.io/
 |-- client/
 |   |-- public/                 # Public files, including adu-pic.jpg
 |   |-- sanity/
@@ -61,13 +63,12 @@ Install:
 - npm, included with Node.js
 - Git
 - A Sanity account for content editing
-- A Vercel account for deployment
 
 ## Clone and run locally
 
 ```powershell
-git clone https://github.com/adugnaNecho/personal-website.git
-cd personal-website\client
+git clone https://github.com/adugnaNecho/adugnanecho.github.io.git
+cd adugnanecho.github.io\client
 npm install
 npm run dev
 ```
@@ -99,7 +100,7 @@ If Sanity is not configured, the website displays the content in
 
 Open:
 
-- https://personal-website-rho-eight-14.vercel.app/admin
+- https://adugnanecho.github.io/admin
 - or http://localhost:5173/admin locally
 
 Sign in with a Sanity account that is a member of the configured Sanity project.
@@ -141,8 +142,7 @@ Open **CV** from the website navigation or Home menu to read the academic CV
 on the website. It is generated from the current published portfolio, so
 changes made in Sanity appear on the CV page. It includes profile and contact
 details, education, experience, fellowships, research areas, projects,
-publications, teaching, training, awards, and any published student and mentee
-entries.
+publications, teaching, training, awards, advisees, and academic activities.
 
 For portrait uploads:
 
@@ -226,12 +226,20 @@ research card.
 
 ### Students and mentees
 
-Use **Students and mentees** to add current students, alumni, and mentees with
-their projects. Each entry can include a name, status, program or degree,
-period, project or research topic, description, and public profile/project URL.
-The Students link and page appear on the website once at least one entry is
-published. Only publish student details and links that they have agreed to make
-public.
+Use **MSc advisees** and **PhD students** to maintain separate graduate advisee
+lists. **Students and mentees** remains available for other mentees or legacy
+entries. Each entry can include a name, status, program or degree, period,
+research area, project or research topic, description, and public
+profile/project URL. The
+Students page shows these groups even before entries are added. Only publish
+student details and links that they have agreed to make public.
+
+## Academic activities
+
+Use **Conference participation**, **Conference and journal submissions**, and
+**Forum participation** to add academic activities. Each item supports a title
+or event, details, role/contribution, date or period, location, status, and a
+public URL. These lists appear under **Academic Activities** in the site menu.
 
 ### Projects
 
@@ -287,7 +295,7 @@ Sanity distinguishes drafts from published content:
 4. Verify the changed page.
 5. If the browser uses a cached response, hard-refresh with `Ctrl+Shift+R`.
 
-Publishing changes in Sanity does not require a GitHub commit or a Vercel
+Publishing changes in Sanity does not require a GitHub commit or a GitHub Pages
 redeploy because the website fetches published Sanity content at runtime.
 
 The website falls back to `client/src/defaultPortfolio.js` only when no
@@ -337,8 +345,7 @@ without requiring local environment variables.
 6. Ensure the production dataset is readable for published content.
 7. Add allowed origins for each Studio host:
    - `http://localhost:5173`
-   - `https://personal-website-rho-eight-14.vercel.app`
-   - `https://www.aduce.com`
+   - `https://adugnanecho.github.io`
 8. Open `/admin`.
 9. Sign in.
 10. Open **Portfolio**.
@@ -348,32 +355,25 @@ Do not expose a Sanity API write token in Vite variables or source code.
 Only `VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET` are required by this
 frontend.
 
-## Vercel setup
+## GitHub Pages setup
 
-The Vercel project should use:
+The GitHub Actions workflow in `.github/workflows/deploy-pages.yml` builds the
+Vite app from `client/` and deploys it to GitHub Pages on pushes to `master`.
+The repository is now named `adugnanecho.github.io`. To publish the requested
+root URL, select **Settings → Pages → Build and deployment → Source → GitHub
+Actions**. Public GitHub Pages on GitHub Free require a public repository;
+publishing from a private repository requires a plan that supports private-repo
+Pages. Choose the visibility or plan that fits before enabling Pages.
 
-| Setting | Value |
-| --- | --- |
-| Root directory | `client` |
-| Framework preset | Vite |
-| Build command | `npm run build` |
-| Output directory | `dist` |
-| Node.js | 20 or newer |
-
-Add these environment variables in Vercel:
-
-```text
-VITE_SANITY_PROJECT_ID=your-sanity-project-id
-VITE_SANITY_DATASET=production
-```
-
-Apply the variables to Production and, if needed, Preview environments.
-Redeploy after changing environment variables.
+Optionally add the repository Actions variables
+`VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET` under **Settings → Secrets
+and variables → Actions → Variables**. Do not add a Sanity write token; only
+public-read access is used by the website.
 
 ## Deploy source changes
 
-The Vercel project is connected to GitHub and normally deploys after pushes to
-the `master` branch.
+After GitHub Pages is enabled, changes pushed to `master` are built and
+deployed automatically by GitHub Actions.
 
 ```powershell
 git switch master
@@ -390,26 +390,8 @@ git push origin master
 ```
 
 Do not commit secrets or `.env.local`.
-After pushing, verify the deployment in Vercel and on the live website.
-
-## Domain setup
-
-The custom domain is intended to be:
-
-- https://www.aduce.com
-
-The current Vercel DNS record is:
-
-| Type | Host | Value |
-| --- | --- | --- |
-| CNAME | `www` | `c2d98007d6bf7c22.vercel-dns-017.com.` |
-
-Replace the existing `A` or `AAAA` record for `www` with this CNAME at the DNS
-provider. Do not change apex and mail records unless Vercel explicitly provides
-instructions for them.
-
-DNS changes may take time to propagate. Confirm the final record in Vercel
-Domain Settings because Vercel may rotate or change verification values.
+After pushing, verify the workflow in the repository's Actions tab and visit
+the published site.
 
 ## Validation checklist
 
@@ -437,7 +419,7 @@ Before publishing source updates, verify:
 - The portrait loads.
 - Mobile navigation works.
 - `/admin` loads and can publish.
-- The production URL loads after deployment.
+- The GitHub Pages URL loads after deployment.
 
 ## Troubleshooting
 
@@ -445,7 +427,8 @@ Before publishing source updates, verify:
 
 - Confirm `VITE_SANITY_PROJECT_ID` exists.
 - Restart Vite after creating `.env.local`.
-- In Vercel, verify both environment variables and redeploy.
+- In GitHub repository Actions variables, verify the Sanity project settings
+  and rerun the deployment workflow.
 
 ### The editor loads but cannot publish
 

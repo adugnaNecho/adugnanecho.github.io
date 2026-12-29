@@ -9,7 +9,7 @@ function Admin() {
       <main className="admin-setup">
         <h1>Website content editor setup</h1>
         <p>
-          Add your Sanity project ID and dataset to the Vercel environment
+          Add your Sanity project ID and dataset to the GitHub Actions
           variables to enable the editor. See the Sanity CMS setup instructions
           in the project README.
         </p>

@@ -40,6 +40,48 @@ const defaultPortfolio = {
     title: "Best Paper Award · ICAST 2025",
     description: "CATCH: Conflict-Aware TSCH Scheduler for Industrial IoT",
   },
+  awards: [
+    {
+      title: "Best Paper Award · ICAST 2025",
+      issuer: "ICAST 2025",
+      period: "2025",
+      description: "CATCH: Conflict-Aware TSCH Scheduler for Industrial IoT",
+    },
+    {
+      title: "Instructor Excellence Expert Level Award",
+      issuer: "Cisco Networking Academy",
+      period: "13 March 2023",
+      description:
+        "Recognized for advanced-level instructor excellence and contributions to Cisco Networking Academy.",
+      url: "https://www.credly.com/badges/6ace03f0-3e30-4ee8-8c3e-47a1803d2e0d",
+    },
+    {
+      title: "Instructor 5 Years of Service",
+      issuer: "Cisco Networking Academy",
+      period: "2026",
+      description: "Cisco Networking Academy service recognition.",
+      url: "https://www.credly.com/badges/18b6a894-2782-4ccc-b030-23caaca27d29",
+    },
+    {
+      title: "Instructor 1 Year of Service",
+      issuer: "Cisco Networking Academy",
+      period: "2023",
+      description: "Cisco Networking Academy service recognition.",
+      url: "https://www.credly.com/badges/8b439a5c-8f4b-4c29-b932-dd5752a7d119",
+    },
+    {
+      title: "Cisco Networking Academy Learn-A-Thon 2026 - Instructor",
+      issuer: "Cisco Networking Academy",
+      period: "2026",
+      url: "https://www.credly.com/badges/b174a053-26a2-4813-8215-fd37f46ee11b",
+    },
+    {
+      title: "Networking Academy Learn-A-Thon 2025",
+      issuer: "Cisco Networking Academy",
+      period: "2025",
+      url: "https://www.credly.com/badges/7c581046-851d-4239-8a4f-84b97a91406d",
+    },
+  ],
   education: [
     {
       period: "2021–2026",
@@ -104,7 +146,7 @@ const defaultPortfolio = {
     {
       name: "IETF 127 Fellowship",
       organization: "IETF / IRTF",
-      period: "One week · San Francisco",
+      period: "One week · San Francisco · Remote",
     },
   ],
   trainings: [
@@ -124,6 +166,80 @@ const defaultPortfolio = {
     { name: "Introduction to Network Operations: Unix/Linux, Networking and DNS", period: "April–May 2019" },
     { name: "Introduction to Machine Learning", period: "September 2019" },
     { name: "Programming for Everybody (Python)", period: "April 2021" },
+  ],
+  credlyBadges: [
+    {
+      name: "CCNP: Advanced Routing",
+      issuer: "Cisco",
+      issuedOn: "14 September 2026",
+      url: "https://www.credly.com/badges/60936342-2553-45d8-8ef9-bd10be526bef",
+    },
+    {
+      name: "CyberOps Associate",
+      issuer: "Cisco",
+      issuedOn: "11 July 2026",
+      url: "https://www.credly.com/badges/75a09cfe-35b5-447d-92dc-5b74ea6b31f9",
+    },
+    {
+      name: "CCNP: Core Networking",
+      issuer: "Cisco",
+      issuedOn: "30 June 2026",
+      url: "https://www.credly.com/badges/f2b173b8-c049-4bb4-9971-8ec17a2f6f3d",
+    },
+    {
+      name: "AI Upskilling Certificate: Hands-On Development from Model to App",
+      issuer: "Qualcomm Technologies, Inc.",
+      issuedOn: "6 May 2026",
+      url: "https://www.credly.com/badges/130f8e80-e3aa-46f6-ba06-8d89ac1fd7b4",
+    },
+    {
+      name: "AI Upskilling Certificate: Technical Foundations",
+      issuer: "Qualcomm Technologies, Inc.",
+      issuedOn: "30 April 2026",
+      url: "https://www.credly.com/badges/123fb23a-fd99-4a0d-8dd7-42b0f4e51e81",
+    },
+    {
+      name: "CCNA: Enterprise Networking, Security, and Automation",
+      issuer: "Cisco",
+      issuedOn: "23 February 2021",
+      url: "https://www.credly.com/badges/da8c3492-181b-471f-9005-82995eb4b1c3",
+    },
+    {
+      name: "Introduction to Cybersecurity",
+      issuer: "Cisco",
+      issuedOn: "22 February 2021",
+      url: "https://www.credly.com/badges/d23db902-65a2-408c-8a2d-1fc580f1586b",
+    },
+    {
+      name: "Introduction to IoT",
+      issuer: "Cisco",
+      issuedOn: "22 February 2021",
+      url: "https://www.credly.com/badges/ae35a027-ecfb-4917-906e-8b9219880003",
+    },
+    {
+      name: "CCNA: Introduction to Networks",
+      issuer: "Cisco",
+      issuedOn: "18 February 2021",
+      url: "https://www.credly.com/badges/f03456f2-76ef-4770-97c1-8652f441d9ac",
+    },
+    {
+      name: "CCNA: Switching, Routing, and Wireless Essentials",
+      issuer: "Cisco",
+      issuedOn: "18 February 2021",
+      url: "https://www.credly.com/badges/e1150b07-994d-456a-972b-a097efd976e9",
+    },
+    {
+      name: "IBM Watson V2",
+      issuer: "IBM",
+      issuedOn: "28 June 2020",
+      url: "https://www.credly.com/badges/2ce26bab-8a0f-45ec-9864-3cf25d96277f",
+    },
+    {
+      name: "Artificial Intelligence Intro",
+      issuer: "IBM",
+      issuedOn: "27 June 2020",
+      url: "https://www.credly.com/badges/24aa3868-6a28-4ee5-b80c-efa071286e2a",
+    },
   ],
   coursesTaught: [
     "Introduction to Computer and Programming",
@@ -170,7 +286,124 @@ const defaultPortfolio = {
       tags: ["Embedded systems", "IoT", "Experimentation"],
     },
   ],
+  mscAdvisees: [],
+  phdStudents: [],
   students: [],
+  conferenceParticipation: [
+    {
+      name: "IoT Architecture, Protocols, and Applications",
+      details: "Presented at the First National IoT Workshop.",
+      role: "Presenter",
+      period: "17 September 2022",
+      location: "Bahir Dar, Ethiopia",
+      status: "Presented",
+    },
+    {
+      name: "Prediction of Teff Yield Using a Machine Learning Approach",
+      details: "Presented research on machine-learning-based teff yield prediction.",
+      role: "Presenter · ICAST 2022",
+      period: "5 November 2022",
+      location: "Bahir Dar, Ethiopia",
+      status: "Presented",
+    },
+    {
+      name: "MTSCH: MILP-Based Mobility-Aware TSCH Networks for IIoT",
+      details: "Presented the ICT4DA 2025 paper on mobility-aware TSCH networks for Industrial IoT.",
+      role: "Paper presenter · ICT4DA 2025",
+      period: "2025",
+      location: "Bahir Dar, Ethiopia",
+      status: "Presented",
+      url: "https://doi.org/10.1109/ICT4DA67218.2025.11282597",
+    },
+    {
+      name: "CATCH paper — ICAST 2025",
+      details: "Presented the CATCH paper and received the Best Paper Award, as listed in the CV.",
+      role: "Paper presenter · ICAST 2025",
+      period: "2025",
+      location: "Ethiopia",
+      status: "Best Paper Award",
+    },
+    {
+      name: "Practical Use Cases for IoT Protocols and Platforms for ICT4D Staff",
+      details: "Presented practical applications of IoT protocols and platforms for ICT4D staff.",
+      role: "Presenter",
+      location: "Bahir Dar, Ethiopia",
+      status: "Presented",
+    },
+    {
+      name: "IoT Sparks",
+      details: "Participated remotely because visa issues prevented in-person attendance.",
+      role: "Remote participant",
+      period: "6–7 October 2026",
+      location: "Online · Valencia, Spain",
+      status: "Participated remotely",
+    },
+    {
+      name: "IETF 127",
+      details: "Participated remotely because visa issues prevented in-person attendance.",
+      role: "Remote participant",
+      period: "14–20 November 2026",
+      location: "Online · San Francisco, USA",
+      status: "Participated remotely",
+    },
+    {
+      name: "IETF 128 and associated IRTF meetings",
+      details: "Registered for the upcoming meeting; an IRTF Diversity Travel Grant was approved.",
+      role: "Registered participant",
+      period: "6–12 March 2027",
+      location: "Kuala Lumpur, Malaysia",
+      status: "Upcoming",
+    },
+  ],
+  submissions: [
+    {
+      name: "SecureSense-IIoT — short paper and case study abstract",
+      details:
+        "Abstract prepared for Global CyberPeace Summit 3.0. The supplied material does not confirm whether it was submitted or accepted.",
+      role: "Short paper and case study",
+      status: "Submission status unconfirmed",
+    },
+    {
+      name: "SecureSense-IIoT — poster and demo abstract",
+      details:
+        "Abstract prepared for Global CyberPeace Summit 3.0. The supplied material does not confirm whether it was submitted or accepted.",
+      role: "Poster and demo",
+      status: "Submission status unconfirmed",
+    },
+  ],
+  forumParticipation: [
+    {
+      name: "Internet Day 2021: The Internet Society’s History and Opportunities",
+      details: "Community presentation at the Bahir Dar American Corner.",
+      role: "Presenter",
+      period: "30 October 2021",
+      location: "Bahir Dar, Ethiopia",
+      status: "Presented",
+    },
+    {
+      name: "17th Internet Governance Forum",
+      details: "Represented the Internet Society Ethiopia Chapter, as listed in the CV.",
+      role: "Chapter representative",
+      period: "2022",
+      location: "Addis Ababa, Ethiopia",
+      status: "Participated",
+    },
+    {
+      name: "Internet Society Community Forum",
+      details: "Spoke at an Internet Society Community Forum.",
+      role: "Speaker",
+      status: "Participated",
+    },
+    {
+      name: "Internet Governance Forum 2026",
+      details:
+        "Participated in sessions on internet governance, connectivity, cybersecurity, and responsible AI.",
+      role: "Participant",
+      period: "14–18 December 2026",
+      location: "Nairobi, Kenya",
+      status: "Participated in person",
+    },
+  ],
   projects: [
     {
       name: "DACSIV-TSCH",
