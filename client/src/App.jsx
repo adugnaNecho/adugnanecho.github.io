@@ -97,7 +97,7 @@ function getStudentResearch(portfolio) {
   );
 }
 
-function StudentResearchSection({ students, linkTo, linkLabel }) {
+function StudentResearchSection({ students, linkTo, linkLabel, title = "Student research domains" }) {
   if (!students.length) {
     return null;
   }
@@ -107,7 +107,7 @@ function StudentResearchSection({ students, linkTo, linkLabel }) {
       <div className="student-research-heading">
         <div>
           <p className="eyebrow">GRADUATE RESEARCH</p>
-          <h3>Student research domains</h3>
+          <h3>{title}</h3>
         </div>
         <a className="text-link" href={linkTo}>
           {linkLabel}
@@ -801,6 +801,12 @@ function App() {
             title="From research concepts to systems"
             description="Selected research, consulting, software, and capacity-building projects."
           />
+          <StudentResearchSection
+            students={studentResearch}
+            linkTo="#research"
+            linkLabel="Explore research domains"
+            title="Student research projects"
+          />
           <div className="project-list">
             {portfolio.projects.map((project, index) => (
               <article className="project-row" key={project._key ?? project.name}>
@@ -818,11 +824,6 @@ function App() {
               </article>
             ))}
           </div>
-          <StudentResearchSection
-            students={studentResearch}
-            linkTo="#research"
-            linkLabel="Explore research domains"
-          />
         </section>
         )}
 
