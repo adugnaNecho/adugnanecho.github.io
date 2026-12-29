@@ -22,6 +22,13 @@ const portfolioQuery = `*[_type == "portfolio" && _id == "portfolio"][0]{
   }
 }`;
 
+function mergeByName(items, fallbackItems) {
+  return [
+    ...items,
+    ...fallbackItems.filter(({ name }) => !items.some((item) => item.name === name)),
+  ];
+}
+
 export async function fetchPortfolio() {
   if (!client) {
     return null;
@@ -39,6 +46,10 @@ export async function fetchPortfolio() {
     portfolio.profile?.profileLinks ?? defaultPortfolio.profile.profileLinks;
   const credlyProfileLink = defaultPortfolio.profile.profileLinks.find(
     ({ label }) => label === "Credly profile",
+  );
+  const projects = portfolio.projects ?? defaultPortfolio.projects;
+  const studentProject = defaultPortfolio.projects.find(
+    ({ name }) => name === "Intelligent Mango Health Monitoring Using Embedded AI",
   );
   profile.profileLinks = profileLinks.some(({ url }) => url === credlyProfileLink.url)
     ? profileLinks
@@ -63,13 +74,14 @@ export async function fetchPortfolio() {
     research: portfolio.research ?? defaultPortfolio.research,
     mscAdvisees: portfolio.mscAdvisees ?? defaultPortfolio.mscAdvisees,
     phdStudents: portfolio.phdStudents ?? defaultPortfolio.phdStudents,
+    bscStudents: mergeByName(portfolio.bscStudents ?? [], defaultPortfolio.bscStudents),
     students: portfolio.students ?? defaultPortfolio.students,
     conferenceParticipation:
       portfolio.conferenceParticipation ?? defaultPortfolio.conferenceParticipation,
     submissions: portfolio.submissions ?? defaultPortfolio.submissions,
     forumParticipation:
       portfolio.forumParticipation ?? defaultPortfolio.forumParticipation,
-    projects: portfolio.projects ?? defaultPortfolio.projects,
+    projects: mergeByName(projects, studentProject ? [studentProject] : []),
     publications: portfolio.publications ?? defaultPortfolio.publications,
   };
 }

@@ -61,7 +61,7 @@ The site includes a Sanity content editor at `/admin`. The editor requires a San
    - `VITE_SANITY_DATASET` = `production`
 5. Open `/admin` on the deployed site, sign in with your Sanity member account, open **Portfolio**, and publish the prefilled initial content. The public website uses published content; drafts remain unpublished.
 
-For local editing, run the site with `npm run dev` from `client/` and visit `http://localhost:5173/admin`. The editor lets you update the profile and portrait, education, experience, fellowships, courses, training, research areas, MSc advisees, PhD students, public proposal links (with student consent), conferences, submissions, forum participation, projects, and publications; list items can be added, reordered, or removed. Publishing updates the live site without editing source files.
+For local editing, run the site with `npm run dev` from `client/` and visit `http://localhost:5173/admin`. The editor lets you update the profile and portrait, education, experience, fellowships, courses, training, research areas, M.Sc. students, Ph.D. students, B.Sc. student project teams, public proposal links (with student consent), conferences, submissions, forum participation, projects, and publications; list items can be added, reordered, or removed. Publishing updates the live site without editing source files.
 
 ## Content and assets
 

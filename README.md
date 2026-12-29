@@ -12,7 +12,7 @@ The website includes:
 - Courses taught
 - Professional training
 - Research areas
-- MSc advisees and PhD students
+- M.Sc. students and Ph.D. students
 - Conference participation, submissions, and forums
 - Projects and initiatives
 - Publications
@@ -226,7 +226,7 @@ research card.
 
 ### Students and mentees
 
-Use **MSc advisees** and **PhD students** to maintain separate graduate advisee
+Use **M.Sc. students** and **Ph.D. students** to maintain separate graduate student
 lists. **Students and mentees** remains available for other mentees or legacy
 entries. Each entry can include a name, status, program or degree, period,
 research area, project or research topic, description, and public

@@ -87,8 +87,9 @@ function AcademicActivitySection({ title, items, emptyMessage }) {
 
 function getStudentResearch(portfolio) {
   return [
-    ["MSc advisees", portfolio.mscAdvisees],
-    ["PhD students", portfolio.phdStudents],
+    ["B.Sc. students", portfolio.bscStudents],
+    ["M.Sc. students", portfolio.mscAdvisees],
+    ["Ph.D. students", portfolio.phdStudents],
     ["Other students and mentees", portfolio.students],
   ].flatMap(([group, students]) =>
     students
@@ -114,7 +115,7 @@ function StudentResearchSection({ students, linkTo, linkLabel, title = "Student 
     <section className="student-research" aria-label="Student research">
       <div className="student-research-heading">
         <div>
-          <p className="eyebrow">GRADUATE RESEARCH</p>
+          <p className="eyebrow">STUDENT RESEARCH</p>
           <h3>{title}</h3>
         </div>
         <a className="text-link" href={linkTo}>
@@ -205,7 +206,7 @@ function App() {
     ["CV", "cv", "Read my academic curriculum vitae."],
     ["Experience", "experience", "Academic roles, fellowships, and teaching."],
     ["Research", "research", "Research areas and interests."],
-    ["Students", "students", "MSc advisees, PhD students, and mentees."],
+    ["Students", "students", "M.Sc. students, Ph.D. students, and mentees."],
     ["Academic Activities", "activities", "Conferences, submissions, and forums."],
     ["Projects", "projects", "Research, software, and initiatives."],
     ["Publications", "publications", "Selected scholarly contributions."],
@@ -523,12 +524,14 @@ function App() {
 
             {(portfolio.mscAdvisees.length > 0 ||
               portfolio.phdStudents.length > 0 ||
+              portfolio.bscStudents.length > 0 ||
               portfolio.students.length > 0) && (
               <section className="cv-section" aria-labelledby="cv-students-heading">
-                <h2 id="cv-students-heading">Graduate advisees and mentees</h2>
+                <h2 id="cv-students-heading">Students and advisees</h2>
                 {[
-                  ["MSc advisees", portfolio.mscAdvisees],
-                  ["PhD students", portfolio.phdStudents],
+                  ["B.Sc. students", portfolio.bscStudents],
+                  ["M.Sc. students", portfolio.mscAdvisees],
+                  ["Ph.D. students", portfolio.phdStudents],
                   ["Other students and mentees", portfolio.students],
                 ].filter(([, items]) => items.length > 0).map(([group, items]) => (
                   <div className="cv-student-group" key={group}>
@@ -687,7 +690,7 @@ function App() {
             <SectionHeading
               eyebrow="RESEARCH INTERESTS"
               title="Research domains"
-              description="Core themes in dependable, adaptive, and intelligent systems, connected to the research projects of my graduate students."
+              description="Core themes in dependable, adaptive, and intelligent systems, connected to student research projects across undergraduate and graduate programs."
             />
             <div className="research-grid">
               {portfolio.research.map((item, index) => {
@@ -714,14 +717,15 @@ function App() {
         {currentPage === "students" && (
         <section id="students" className="section-wrap section-padding">
           <SectionHeading
-            eyebrow="GRADUATE SUPERVISION"
+            eyebrow="STUDENT SUPERVISION"
             title="Students and advisees"
-            description="Current graduate advisees and their research, with student information shared by consent."
+            description="Student research projects and graduate advisees across undergraduate and graduate programs."
           />
           <div className="student-groups">
             {[
-              ["MSc advisees", portfolio.mscAdvisees, "MSc advisee details can be added in the content editor."],
-              ["PhD students", portfolio.phdStudents, "PhD student details can be added in the content editor."],
+              ["B.Sc. students", portfolio.bscStudents, "B.Sc. student project details can be added in the content editor."],
+              ["M.Sc. students", portfolio.mscAdvisees, "M.Sc. student details can be added in the content editor."],
+              ["Ph.D. students", portfolio.phdStudents, "Ph.D. student details can be added in the content editor."],
               ["Other students and mentees", portfolio.students, "Additional mentees can be added in the content editor."],
             ].map(([title, students, emptyMessage]) => (
               <section className="student-group" key={title} aria-label={title}>
@@ -833,7 +837,15 @@ function App() {
                     <h4>{project.subtitle}</h4>
                     <p>{project.description}</p>
                   </div>
-                  <a href="#contact" className="project-link" aria-label={`Ask about ${project.name}`}><ArrowUpRight /></a>
+                  <a
+                    href={project.url || "#contact"}
+                    className="project-link"
+                    aria-label={project.url ? `Open ${project.name}` : `Ask about ${project.name}`}
+                    target={project.url ? "_blank" : undefined}
+                    rel={project.url ? "noreferrer" : undefined}
+                  >
+                    <ArrowUpRight />
+                  </a>
                 </article>
               );
             })}
