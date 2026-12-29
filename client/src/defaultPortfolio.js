@@ -380,6 +380,16 @@ const defaultPortfolio = {
       status: "Participated remotely",
     },
     {
+      name: "embedded world India 2026",
+      details:
+        "Participated in the inaugural exhibition and conference, co-located with Bengaluru Tech Summit. Sessions covered embedded systems, Industrial IoT, edge AI, connectivity, cybersecurity, safety-critical systems, and RISC-V.",
+      role: "Conference and exhibition participant",
+      period: "17–19 November 2026",
+      location: "BIEC · Bengaluru, India",
+      status: "Participated",
+      url: "https://lnkd.in/p/dfdCqRZp",
+    },
+    {
       name: "IETF 128 and associated IRTF meetings",
       details: "Registered for the upcoming meeting; an IRTF Diversity Travel Grant was approved.",
       role: "Registered participant",
@@ -430,11 +440,12 @@ const defaultPortfolio = {
     {
       name: "Internet Governance Forum 2026",
       details:
-        "Participated in sessions on internet governance, connectivity, cybersecurity, and responsible AI.",
-      role: "Participant",
+        "Participated in sessions on digital inclusion, meaningful connectivity, internet governance, cybersecurity, open digital infrastructure, and responsible AI. Discussed ecosystem development and collaboration with representatives from the African Union Commission, ICANN Africa, Internet Society, and CyberPeace Foundation.",
+      role: "Participant · Internet Society Ethiopia Chapter",
       period: "14–18 December 2026",
       location: "Nairobi, Kenya",
       status: "Participated in person",
+      url: "https://lnkd.in/p/gEMNpPBJ",
     },
   ],
   projects: [
