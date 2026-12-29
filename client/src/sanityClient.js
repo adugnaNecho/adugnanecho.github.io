@@ -35,8 +35,14 @@ export async function fetchPortfolio() {
   const profile = { ...defaultPortfolio.profile, ...portfolio.profile };
   profile.aboutParagraphs =
     portfolio.profile?.aboutParagraphs ?? defaultPortfolio.profile.aboutParagraphs;
-  profile.profileLinks =
+  const profileLinks =
     portfolio.profile?.profileLinks ?? defaultPortfolio.profile.profileLinks;
+  const credlyProfileLink = defaultPortfolio.profile.profileLinks.find(
+    ({ label }) => label === "Credly profile",
+  );
+  profile.profileLinks = profileLinks.some(({ url }) => url === credlyProfileLink.url)
+    ? profileLinks
+    : [...profileLinks, credlyProfileLink];
 
   return {
     ...defaultPortfolio,

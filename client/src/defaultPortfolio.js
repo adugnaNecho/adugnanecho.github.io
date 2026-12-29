@@ -32,6 +32,7 @@ const defaultPortfolio = {
       ["ORCID", "https://orcid.org/0000-0001-6466-9027"],
       ["LinkedIn", "https://www.linkedin.com/in/adugna-necho"],
       ["BDU research profile", "https://rpms.bdu.edu.et/profile/1032"],
+      ["Credly profile", "https://www.credly.com/users/adugna-necho-mulatu/badges/credly"],
     ].map(([label, url]) => ({ label, url })),
     scholarProfileUrl:
       "https://scholar.google.com/citations?user=Q7aExH4AAAAJ&hl=en",
@@ -296,7 +297,6 @@ const defaultPortfolio = {
         "TRACE-IoT: A Multidimensional Trust-Aware Defense Framework Against Indirect Prompt Injection in LLM-Based IoT Network Management Agents",
       projectDescription:
         "Research proposal on trust-aware defenses for indirect prompt injection in IoT network management agents.",
-      proposalUrl: "/proposals/tibebe-solomon-trace-iot-proposal.pdf",
     },
     {
       name: "Lisanework Teshager",
