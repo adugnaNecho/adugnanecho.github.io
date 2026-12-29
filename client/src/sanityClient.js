@@ -46,7 +46,11 @@ export async function fetchPortfolio() {
     awards: portfolio.awards ?? defaultPortfolio.awards,
     education: portfolio.education ?? defaultPortfolio.education,
     experience: portfolio.experience ?? defaultPortfolio.experience,
-    fellowships: portfolio.fellowships ?? defaultPortfolio.fellowships,
+    fellowships: (portfolio.fellowships ?? defaultPortfolio.fellowships).map((item) =>
+      item.name === "IETF 127 Fellowship"
+        ? { ...item, period: "One week · San Francisco · Remote" }
+        : item,
+    ),
     trainings: portfolio.trainings ?? defaultPortfolio.trainings,
     credlyBadges: portfolio.credlyBadges ?? defaultPortfolio.credlyBadges,
     coursesTaught: portfolio.coursesTaught ?? defaultPortfolio.coursesTaught,
