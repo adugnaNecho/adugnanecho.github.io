@@ -47,9 +47,11 @@ export async function fetchPortfolio() {
   const credlyProfileLink = defaultPortfolio.profile.profileLinks.find(
     ({ label }) => label === "Credly profile",
   );
-  const projects = portfolio.projects ?? defaultPortfolio.projects;
   const studentProject = defaultPortfolio.projects.find(
     ({ name }) => name === "Intelligent Mango Health Monitoring Using Embedded AI",
+  );
+  const projects = (portfolio.projects ?? defaultPortfolio.projects).filter(
+    ({ name }) => name !== studentProject?.name,
   );
   profile.profileLinks = profileLinks.some(({ url }) => url === credlyProfileLink.url)
     ? profileLinks
@@ -74,7 +76,12 @@ export async function fetchPortfolio() {
     research: portfolio.research ?? defaultPortfolio.research,
     mscAdvisees: portfolio.mscAdvisees ?? defaultPortfolio.mscAdvisees,
     phdStudents: portfolio.phdStudents ?? defaultPortfolio.phdStudents,
-    bscStudents: mergeByName(portfolio.bscStudents ?? [], defaultPortfolio.bscStudents),
+    bscStudents: mergeByName(
+      (portfolio.bscStudents ?? []).filter(
+        ({ projectTitle }) => projectTitle !== studentProject?.name,
+      ),
+      defaultPortfolio.bscStudents,
+    ),
     students: portfolio.students ?? defaultPortfolio.students,
     conferenceParticipation:
       portfolio.conferenceParticipation ?? defaultPortfolio.conferenceParticipation,

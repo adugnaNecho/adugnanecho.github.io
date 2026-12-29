@@ -323,13 +323,13 @@ const defaultPortfolio = {
   ],
   bscStudents: [
     {
-      name: "Abel Sisay, Eyobel Zeleke, Helen Ayen, and Hewan Solomon",
-      status: "B.Sc. student project team",
+      name: "Eyobel Zeleke, Abel Sisay, Helen Ayen, Hewan Solomon",
+      status: "B.Sc. project team",
       program: "B.Sc. in Computer Engineering · Bahir Dar Institute of Technology",
       researchArea: "Embedded AI and precision agriculture",
       projectTitle: "Intelligent Mango Health Monitoring Using Embedded AI",
       projectDescription:
-        "Developed an embedded system for offline mango leaf disease detection and environmental forecasting, with treatment recommendations and a web dashboard. The report records 89.70% disease-classification accuracy and 88.9% forecasting test accuracy.",
+        "Developed an embedded system for offline mango leaf disease detection, environmental forecasting, and treatment recommendations.",
       profileUrl: "https://mango-guard.vercel.app/dashboard",
     },
   ],
@@ -542,7 +542,7 @@ const defaultPortfolio = {
       name: "Intelligent Mango Health Monitoring Using Embedded AI",
       subtitle: "B.Sc. Computer Engineering student project · Bahir Dar Institute of Technology",
       description:
-        "Student team: Abel Sisay, Eyobel Zeleke, Helen Ayen, and Hewan Solomon. They developed an embedded system for offline mango leaf disease detection and environmental forecasting, with treatment recommendations and a web dashboard. The report records 89.70% disease-classification accuracy and 88.9% forecasting test accuracy.",
+        "Student team: Eyobel Zeleke, Abel Sisay, Helen Ayen, and Hewan Solomon. Developed an embedded system for offline mango leaf disease detection, environmental forecasting, and treatment recommendations.",
       status: "Student project",
       url: "https://mango-guard.vercel.app/dashboard",
     },
