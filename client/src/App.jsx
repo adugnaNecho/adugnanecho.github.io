@@ -85,6 +85,60 @@ function AcademicActivitySection({ title, items, emptyMessage }) {
   );
 }
 
+function getStudentResearch(portfolio) {
+  return [
+    ["MSc advisees", portfolio.mscAdvisees],
+    ["PhD students", portfolio.phdStudents],
+    ["Other students and mentees", portfolio.students],
+  ].flatMap(([group, students]) =>
+    students
+      .filter((student) => student.researchArea || student.projectTitle)
+      .map((student) => ({ ...student, group })),
+  );
+}
+
+function StudentResearchSection({ students, linkTo, linkLabel }) {
+  if (!students.length) {
+    return null;
+  }
+
+  return (
+    <section className="student-research" aria-label="Student research">
+      <div className="student-research-heading">
+        <div>
+          <p className="eyebrow">GRADUATE RESEARCH</p>
+          <h3>Student research domains</h3>
+        </div>
+        <a className="text-link" href={linkTo}>
+          {linkLabel}
+          <ArrowUpRight size={15} />
+        </a>
+      </div>
+      <div className="student-research-grid">
+        {students.map((student) => (
+          <article
+            className="student-research-card"
+            key={student._key ?? `${student.group}-${student.name}`}
+          >
+            <p className="student-research-group">{student.group}</p>
+            <h4>
+              <a href={linkTo}>{student.researchArea || student.projectTitle}</a>
+            </h4>
+            <p className="student-research-name">{student.name}</p>
+            {student.projectTitle && student.researchArea && (
+              <h5>{student.projectTitle}</h5>
+            )}
+            {student.projectDescription && <p>{student.projectDescription}</p>}
+            <a className="text-link" href="#students">
+              Student details <ArrowUpRight size={14} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(getPageFromHash);
@@ -149,6 +203,7 @@ function App() {
     ["Publications", "publications", "Selected scholarly contributions."],
     ["Contact", "contact", "Contact details and professional profiles."],
   ];
+  const studentResearch = getStudentResearch(portfolio);
 
   return (
     <div className="site-shell">
@@ -620,8 +675,8 @@ function App() {
           <div className="section-wrap">
             <SectionHeading
               eyebrow="RESEARCH INTERESTS"
-              title="Research domain I am working on"
-              description="Research themes focused on dependable, adaptive, and intelligent engineered systems."
+              title="Research domains"
+              description="Core themes in dependable, adaptive, and intelligent systems, connected to the research projects of my graduate students."
             />
             <div className="research-grid">
               {portfolio.research.map((item, index) => {
@@ -636,6 +691,11 @@ function App() {
                 );
               })}
             </div>
+            <StudentResearchSection
+              students={studentResearch}
+              linkTo="#projects"
+              linkLabel="Explore projects"
+            />
           </div>
         </section>
         )}
@@ -668,7 +728,11 @@ function App() {
                         </div>
                         <h4>{student.name}</h4>
                         {student.program && <p className="student-program">{student.program}</p>}
-                        {student.researchArea && <p>Research area: {student.researchArea}</p>}
+                        {student.researchArea && (
+                          <p>
+                            Research area: <a href="#research">{student.researchArea}</a>
+                          </p>
+                        )}
                         {student.projectTitle && <h5>{student.projectTitle}</h5>}
                         {student.projectDescription && <p>{student.projectDescription}</p>}
                         {student.profileUrl && (
@@ -754,6 +818,11 @@ function App() {
               </article>
             ))}
           </div>
+          <StudentResearchSection
+            students={studentResearch}
+            linkTo="#research"
+            linkLabel="Explore research domains"
+          />
         </section>
         )}
 
